@@ -1,0 +1,249 @@
+* {
+    padding: 0px;
+    margin: 0px;
+}
+
+body {
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+p {
+    color: #5c7264;
+}
+
+h1,
+h2,
+h3 {
+    color: #26352D;
+}
+
+header {
+    background-color: #FFFFFF;
+    position: sticky;
+    top: 0px;
+}
+
+main {
+    background-color: #F7F8F3;
+    width: 100%;
+}
+
+#logo {
+    height: 50px;
+    width: auto;
+}
+
+.icons {
+    height: 32px;
+    width: auto;
+}
+
+.cards {
+    background-color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    padding-left: 32px;
+    border-radius: 12px;
+    height: 116px;
+    box-shadow: 2px 21px 45px 0px rgba(0, 0, 0, 0.20);
+}
+
+#statistic {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin: 16px;
+}
+
+.card-p {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+#leaf-icon {
+    background-color: #d7f3d9;
+    height: 46px;
+    width: 46px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 12px;
+}
+
+#package-icon {
+    background-color: #f8f0bc;
+    height: 46px;
+    width: 46px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 12px;
+}
+
+#money-icon {
+    background-color: #ffe4da;
+    height: 46px;
+    width: 46px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 12px;
+}
+
+.nomber-stati {
+    color: #000;
+    font-size: x-large;
+    font-weight: bold;
+}
+
+#meteo {
+    background-color: #c1f2c4;
+    margin: 16px;
+    border-radius: 12px;
+    padding: 16px;
+}
+
+#meteo-head {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+#search-meteo {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+
+#search-meteo input {
+    width: 100%;
+    height: 40px;
+    border: none;
+    border-radius: 8px;
+}
+
+#search-meteo button {
+    width: 80%;
+    height: 30px;
+    border-radius: 8px;
+    border: none;
+    background-color: #E6EEE8;
+    color: #194D3A;
+}
+
+.icon-meteo {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+
+}
+
+#meteo img {
+    height: 18px;
+}
+
+#ciel {
+    font-weight: bold;
+    font-size: xx-large
+}
+
+.metea-stati {
+    display: flex;
+    background-color: #FFFFFF;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px;
+    border-radius: 8px;
+}
+
+#sun-icon {
+    height: 50px;
+    width: 50px;
+    background-color: bisque;
+}
+
+#meteo-wind {
+    display: flex;
+    gap: 8px;
+}
+
+#categories {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    margin: 16px;
+}
+
+#categories input,
+select {
+    width: 100%;
+    height: 40px;
+    border-radius: 8px;
+    border: #000;
+}
+
+.bg-img-bg {
+    background: none;
+    width: 100%;
+    height: 180px;
+    /* margin: 16px; */
+    
+}
+
+.plant-bg {
+    background-image: url("https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=600&q=80");
+    aspect-ratio: 16 / 9;
+    width: 100%;
+    background-size: cover;
+    background-repeat: no-repeat;
+   border-top-left-radius: 8px;
+   border-top-right-radius: 8px;
+   padding: 0px;
+
+}
+
+.article-plats{
+    margin: 16px;
+   
+    border: #000 solid 1px;
+    border-radius: 8px;
+}
+.plant-title{
+    display: flex;
+    justify-content: space-between;
+    padding: 24px 8px 8px 8px;
+    /* border-bottom: #000 0.5px solid; */
+}
+.plat-btn{
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    
+
+}
+.btn-edit{
+    background: #d7f3d9;
+    border: none;
+    border-radius: 8px;
+}
+.btn-delete{
+    background: #ffe4da;
+    border: none;
+    border-radius: 8px;
+}
+.last-plant{
+    display: flex;
+    gap: 8px;
+    padding-left: 8px;
+    margin-bottom: 8px ;
+}
+.plates-cards{
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
