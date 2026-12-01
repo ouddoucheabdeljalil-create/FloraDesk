@@ -6,7 +6,7 @@ const category = document.querySelector('#categore')
 export function afficherPlants(data) {
    
 
-    data.plants.forEach((element) => {
+    data.forEach((element) => {
 
         const article = document.createElement('article')
         article.classList.add('article-plats')
@@ -50,13 +50,29 @@ export function afficherPlants(data) {
     })
 }
 export function AjouteCategory(data){
-    data.plants.forEach((element )=>{
+    data.forEach((element )=>{
         const list = document.getElementById(`${element.category}`)
         if(!list){
             let option = document.createElement('option')
             option.setAttribute('id' ,`${element.category}`)
+            option.setAttribute('value', `${element.category}`)
             option.innerHTML = element.category
             category.appendChild(option)
         }
+    })
+}
+export function filterByCategory(data){
+
+    category.addEventListener('click', (e) => {
+        
+       let filtered = data.filter((element)=> element.category === e.target.value)
+      if(e.target.value === 'toutes'){
+        PlatsCards.innerHTML =''
+        afficherPlants(data)
+      }
+      else{
+        PlatsCards.innerHTML = ''
+        afficherPlants(filtered)
+      }
     })
 }

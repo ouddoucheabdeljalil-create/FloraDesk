@@ -1,7 +1,9 @@
 import { fetchData } from "./api.js";
 import { getDataFromLocaStorage } from "./storage.js";
-import { afficherPlants ,  AjouteCategory} from "./plants.js";
+import { afficherPlants ,  AjouteCategory ,filterByCategory} from "./plants.js";
 // console.log(getDataFromLocaStorage().plants)
+let data = getDataFromLocaStorage().plants
 fetchData()
-afficherPlants(getDataFromLocaStorage())
-AjouteCategory(getDataFromLocaStorage())
+afficherPlants(data)
+AjouteCategory(data)
+filterByCategory(data)
