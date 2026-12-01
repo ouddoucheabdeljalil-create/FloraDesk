@@ -2,6 +2,7 @@
 const PlatsCards = document.querySelector('.plates-cards');
 const category = document.querySelector('#categore')
 const filter = document.querySelector('#filter')
+const search = document.getElementById('search')
 // const data = getDataFromLocaStorage()
 export function afficherPlants(data) {
    
@@ -119,5 +120,13 @@ export function filterMulti(data){
                 afficherPlants(data)
                 
         }
+    })
+}
+export function searchPlants(data){
+    search.addEventListener('input' , (e) => {
+        let words = e.target.value
+        const filtred = data.filter((element) => element.name.toLowerCase().includes(words))
+       PlatsCards.innerHTML = ''
+       afficherPlants(filtred)
     })
 }
