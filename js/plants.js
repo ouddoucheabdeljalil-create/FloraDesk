@@ -1,7 +1,7 @@
 // import { getDataFromLocaStorage } from "./storage.js";
 const PlatsCards = document.querySelector('.plates-cards');
 const category = document.querySelector('#categore')
-
+const filter = document.querySelector('#filter')
 // const data = getDataFromLocaStorage()
 export function afficherPlants(data) {
    
@@ -74,5 +74,50 @@ export function filterByCategory(data){
         PlatsCards.innerHTML = ''
         afficherPlants(filtered)
       }
+    })
+}
+function sortAtoZ(data){
+         return data.sort((a,b) => a.name.localeCompare(b.name))
+}
+function sortZtoA(data){
+    return data.sort((a,b) =>b.name.localeCompare(a.name))
+}
+function sortCroissant(data){
+    return data.sort((a,b) => a.price - b.price)
+}
+function sortDecroissant(data){
+    return data.sort((a,b) => b.price - a.price)
+}
+function sortQuantity(data){
+    return data.sort((a,b)=> a.quantity - b.quantity)
+}
+export function filterMulti(data){
+    filter.addEventListener('click' , (e)=>{
+        switch(e.target.value){
+            case "NomA":
+                PlatsCards.innerHTML =''
+                afficherPlants(sortAtoZ(data))
+                break;
+            case "NomZ":
+                PlatsCards.innerHTML =''
+                afficherPlants(sortZtoA(data))
+                break;
+            case "prixCR":
+                PlatsCards.innerHTML=''
+                afficherPlants(sortCroissant(data))
+                break;
+            case "pricDC" : 
+                PlatsCards.innerHTML = ''
+                afficherPlants(sortDecroissant(data))
+                break;
+            case "stock":
+                PlatsCards.innerHTML =''
+                afficherPlants(sortQuantity(data))
+                break;
+            default:
+                PlatsCards.innerHTML = ''
+                afficherPlants(data)
+                
+        }
     })
 }
