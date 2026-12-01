@@ -17,6 +17,7 @@
     <main>
         <header>
             <a href=""><img id="logo" src="assest/floradesk-logo-transparent.png" alt="logo"></a>
+            <button id="btn-ajout">ajoute</button>
         </header>
         <section id="statistic">
             <article class="cards">
@@ -53,57 +54,61 @@
             </article>
         </section>
         <section id="meteo">
-            <div>
+
+            <div id="meteo-bar-search">
                 <div id="meteo-head">
                     <p>Météo de la pépinière</p>
                     <h2>Conditions locales</h2>
                     <p>La météo en direct, pour adapter l'arrosage.</p>
                 </div>
+
                 <div id="search-meteo"> <input type="search"> <button>Actualiser</button></div>
                 <p>Conditions stables : vérifiez l'humidité du sol avant d'arroser.</p>
-                <div class="metea-stati">
-                    <div class="meteo-data">
+            </div>
+            <div class="metea-stati">
+                <div class="meteo-data">
+                    <div class="icon-meteo">
+                        <img src="assest/location.svg" alt="">
+                        <p>safi</p>
+                    </div>
+                    <p id="ciel"><span>20</span> °C</p>
+                    <p>Ciel dégagé</p>
+                    <div id="meteo-wind">
                         <div class="icon-meteo">
-                            <img src="assest/location.svg" alt="">
-                            <p>safi</p>
+                            <img src="assest/wind.svg" alt="">
+                            <p><span>12</span>Km/h</p>
                         </div>
-                        <p id="ciel">20*</p>
-                        <p>Ciel dégagé</p>
-                        <div id="meteo-wind">
-                            <div class="icon-meteo">
-                                <img src="assest/wind.svg" alt="">
-                                <p><span>12</span>Km/h</p>
-                            </div>
-                            <div class="icon-meteo">
-                                <img src="assest/water-drop.svg" alt="">
-                                <p><span>2</span>mm</p>
-                            </div>
+                        <div class="icon-meteo">
+                            <img src="assest/water-drop.svg" alt="">
+                            <p><span>2</span>mm</p>
                         </div>
                     </div>
-
-                    <img src="assest/sun (2).svg" id="sun-icon" alt="">
-
                 </div>
 
+                <img src="assest/sun (2).svg" id="sun-icon" alt="">
+
             </div>
+
+
 
         </section>
         <section id="categories">
             <h2>Inventaire des plantes</h2>
-            <input type="search" placeholder="Rechercher par nom ou nom scientifique…
-">
-            <select name="" id="">
-                <option value="">Toutes les catégories</option>
-            </select>
-            <select name="" id="">
-                <option value="">Nom · A à Z</option>
-                <option value="">Nom · Z à A</option>
-                <option value="">Prix · croissant</option>
-                <option value="">Prix · décroissant</option>
-                <option value="">Stock · plus bas</option>
-                <option value="">Stock · plus haut</option>
-            </select>
-            <button>ajoute</button>
+            <div id="cate-place">
+                <input type="search" placeholder="Rechercher par nom ou nom scientifique…">
+                <select name="" id="">
+                    <option value="">Toutes les catégories</option>
+                </select>
+                <select name="" id="">
+                    <option value="">Nom · A à Z</option>
+                    <option value="">Nom · Z à A</option>
+                    <option value="">Prix · croissant</option>
+                    <option value="">Prix · décroissant</option>
+                    <option value="">Stock · plus bas</option>
+                    <option value="">Stock · plus haut</option>
+                </select>
+            </div>
+            
         </section>
         <section class="plates-cards">
 
@@ -199,5 +204,6 @@
         </section>
     </main>
 </body>
+<script type="module" src="js/main.js"></script>
 
 </html>
