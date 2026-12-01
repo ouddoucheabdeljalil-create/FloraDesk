@@ -1,9 +1,10 @@
-import { getDataFromLocaStorage } from "./storage.js";
-const PlatsCards = document.querySelector('.plates-cards')
+// import { getDataFromLocaStorage } from "./storage.js";
+const PlatsCards = document.querySelector('.plates-cards');
+const category = document.querySelector('#categore')
 
-const data = getDataFromLocaStorage()
-export function afficherPlants() {
-    console.log(data)
+// const data = getDataFromLocaStorage()
+export function afficherPlants(data) {
+   
 
     data.plants.forEach((element) => {
 
@@ -46,5 +47,16 @@ export function afficherPlants() {
                 </div>`
 
         PlatsCards.appendChild(article)
+    })
+}
+export function AjouteCategory(data){
+    data.plants.forEach((element )=>{
+        const list = document.getElementById(`${element.category}`)
+        if(!list){
+            let option = document.createElement('option')
+            option.setAttribute('id' ,`${element.category}`)
+            option.innerHTML = element.category
+            category.appendChild(option)
+        }
     })
 }
