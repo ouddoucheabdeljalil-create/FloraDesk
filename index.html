@@ -107,7 +107,7 @@
                     <option value="prixCR">Prix · croissant</option>
                     <option value="pricDC">Prix · décroissant</option>
                     <option value="stock">Stock</option>
-                   
+
                 </select>
             </form>
 
@@ -212,6 +212,59 @@
                 </div>
             </article> -->
         </section>
+        <div id="formulaire-btn"></div>
+        <div id="formilaire">
+            <h2>Ajouter une plante</h2>
+            <p>Renseignez les informations de la plante et son stock actuel.</p>
+            <form action="">
+                <div class="form-item">
+                    <div class="form-num" >
+                        <label for="nom-plat">Nom de la plante</label>
+                        <input type="text" id="nom-plat" placeholder="      Ex : Lavand">
+                    </div>
+                    <div class="form-num">
+                        <label for="nom-scien">Nom scientifique</label>
+                        <input type="text" id="nom-scien" placeholder="      Ex : Lavandula dentata">
+                    </div>
+                </div>
+                <div class="form-item">
+                    <div>
+                        <label for="categore-add">Catégorie</label>
+                        <select name="" id="categore-add">
+                            <option value="Plante d'intérieur">Plante d'intérieur</option>
+                            <option value="Aromatique">Aromatique</option>
+                            <option value="Arbre fruitier">Arbre fruitier</option>
+                            <option value="Succulente">Succulente</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="Exposition">Exposition</label>
+                        <select name="" id="Exposition">
+                            <option value="Plein soleil">Plein soleil</option>
+                            <option value="Mi-ombre">Mi-ombre</option>
+                            <option value="Ombre">Ombre</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-item">
+                    <div class="form-num">
+                        <label for="quantite">Quantité en stock</label>
+                        <input type="number" id="quantite">
+                    </div>
+                    <div class="form-num">
+                        <label for="prix-add">Prix unitaire (DH)</label>
+                        <input type="number" id="prix-add">
+                    </div>
+                </div>
+                <label for="image-adress">Adresse de l'image (facultatif)</label>
+                <input type="text" id="image-adress" placeholder="      https://.....">
+
+            </form>
+            <div id="form-btns">
+                <button id="btn-annuler">Annuler</button>
+                <button id="btn-ajouMod">ere</button>
+            </div>
+        </div>
     </main>
 </body>
 <script type="module" src="./js/main.js"></script>
