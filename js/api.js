@@ -4,7 +4,9 @@ export async function fetchData() {
         let response = await fetch('./data/plants.json')
         if (!response.ok) throw new Error(response.status);
         const data = await response.json()
-      if(localStorage.length === 0){  
+        
+      if(localStorage.getItem('plants') === null){  
+        
       setDataLocaStorage(data)
       }else{return}
     }

@@ -20,6 +20,7 @@ const Exposition = document.getElementById('Exposition')
 const quantite = document.getElementById('quantite')
 const prixAdd = document.getElementById('prix-add')
 const imageAdress = document.getElementById('image-adress')
+let checkId = null;
 
 // const data = getDataFromLocaStorage()
 export function afficherPlants(data) {
@@ -45,8 +46,8 @@ export function afficherPlants(data) {
                             <p>${element.scientificName}</p>
                         </div>
                         <div class="plat-btn">
-                            <button class="btn-edit"><img src="assest/edit (2).svg" alt=""></button>
-                            <button class="btn-delete"><img src="assest/dalete.svg" alt=""></button>
+                            <button class="btn-edit" data-id="${element.id}" ><img src="assest/edit (2).svg" alt="" data-action="modifier" data-id="${element.id}"></button>
+                            <button class="btn-delete" data-id="${element.id}" data-action="delete"><img src="assest/dalete.svg" alt=""></button>
                         </div>
                     </div>
                     <div class="plant-title">
@@ -150,14 +151,14 @@ export function searchPlants(data) {
 }
 export function AfficherFormulaireAjoute() {
     btnAjoute.addEventListener('click', () => {
-        
+        checkId = null
         formTitle.textContent = 'Ajouter une plante'
-        
+
         formBtn.textContent = "Ajouter à l'inventaire"
         formulaire.classList.toggle('hidden-form')
         formulaireBg.classList.toggle('hidden-form')
-        
-      
+
+
     })
     formulaireBg.addEventListener('click', () => {
         formulaire.classList.add('hidden-form')
@@ -170,7 +171,7 @@ export function AfficherFormulaireAjoute() {
 }
 export function ajouteNewPlants() {
     const data = getDataFromLocaStorage()
-  
+
     data.plants.push({
         id: Date.now(),
         name: inputNom.value,
@@ -184,51 +185,120 @@ export function ajouteNewPlants() {
     })
     // localStorage.clear()
     setDataLocaStorage(data)
+    PlatsCards.innerHTML = ''
     afficherPlants(data)
-    console.log(data, 'ddddddddd')
-     
-    
+
 }
-export function afficherNewPlants(){
-      formulaire.addEventListener('submit' , (e)=>{
+export function modifierPlants(data) {
+    let plants = data.map((element) => {
+        if (String(element.id) === String(checkId)) {
+            return {
+                ...element,
+                name: inputNom.value,
+                scientificName: nomScien.value,
+                category: categoreAdd.value,
+                exposition: Exposition.value,
+                quantity: Number(quantite.value),
+                price: Number(prixAdd.value),
+                image: imageAdress.value
+            }
+        }
+
+        return element
+    })
+
+    setDataLocaStorage({plants})
+     PlatsCards.innerHTML = ''
+    afficherPlants(plants)
+
+}
+
+
+
+
+export function afficherNewPlants(data) {
+    formulaire.addEventListener('submit', (e) => {
         e.preventDefault()
-        console.log('reeee')
-        regex(() => ajouteNewPlants())
-        
-        })
+
+        regex(() => {
+            if (checkId === null) {
+                ajouteNewPlants()
+                
+            }
+            else {
+                modifierPlants(data)
+              
+            }
+
+        }, data
+
+        )
+
+
+    })
 }
-export function regex(func) {
+export function regex(func, data) {
     const regexNom = /^[a-zA-Z ]{2,50}$/
     const regexPrix = /^[0-9]+$/
 
     let nom = false
     let prix = false
-   console.log('eeee')
-        if (!regexNom.test(inputNom.value)) {
-            messageNom.textContent = 'Saisissez un nom de 2 à 60 caractères.'
 
-        }
-        else {
-            messageNom.textContent = ''
-            nom = true
-        }
-        if (!regexPrix.test(inputPrix.value)) {
-            messagePrix.textContent = 'Saisissez un prix unitaire supérieur à 0 DH.'
-        }
-        else {
-            messagePrix.textContent = ''
-            prix = true
-        }
-        if (nom === true && prix === true) {
-            func()
-            formulaire.classList.add('hidden-form')
-            formulaireBg.classList.add('hidden-form')
-        }
-        
-   
+    if (!regexNom.test(inputNom.value)) {
+        messageNom.textContent = 'Saisissez un nom de 2 à 60 caractères.'
+
+    }
+    else {
+        messageNom.textContent = ''
+        nom = true
+    }
+    if (!regexPrix.test(inputPrix.value)) {
+        messagePrix.textContent = 'Saisissez un prix unitaire supérieur à 0 DH.'
+    }
+    else {
+        messagePrix.textContent = ''
+        prix = true
+    }
+    if (nom === true && prix === true) {
+        func()
+        formulaire.classList.add('hidden-form')
+        formulaireBg.classList.add('hidden-form')
+    }
+
+
 
 }
+export function SuprimerModifier(data) {
+    const articlePlats = document.querySelectorAll('.article-plats')
+    articlePlats.forEach((item) => {
 
+        item.addEventListener('click', (e) => {
+            console.log(e.target)
+            data.forEach((element) => {
+
+                if (e.target.closest('button') && e.target.dataset.action === "modifier" && e.target.dataset.id === String(element.id)) {
+                    console.log('rrrrrrrrr')
+                    checkId = element.id
+                    formTitle.textContent = 'Modifier la plante'
+                    formBtn.textContent = "Enregistrer les modifications"
+                    formulaire.classList.toggle('hidden-form')
+                    formulaireBg.classList.toggle('hidden-form')
+                    inputNom.value = element.name
+                    nomScien.value = element.scientificName
+                    categoreAdd.value = element.category
+                    Exposition.value = element.exposition
+                    quantite.value = element.quantity
+                    prixAdd.value = element.price
+                    imageAdress.value = element.image
+
+
+                }
+            })
+
+        })
+    })
+
+}
 // export function AfficherFormulaireModifier(){
 
 // }
