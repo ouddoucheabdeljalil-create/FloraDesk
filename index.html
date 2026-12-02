@@ -218,9 +218,10 @@
             <p>Renseignez les informations de la plante et son stock actuel.</p>
             <form action="">
                 <div class="form-item">
-                    <div class="form-num" >
+                    <div class="form-num">
                         <label for="nom-plat">Nom de la plante</label>
                         <input type="text" id="nom-plat" placeholder="      Ex : Lavand">
+                        <span id="messageNom" class="error-message"></span>
                     </div>
                     <div class="form-num">
                         <label for="nom-scien">Nom scientifique</label>
@@ -254,16 +255,18 @@
                     <div class="form-num">
                         <label for="prix-add">Prix unitaire (DH)</label>
                         <input type="number" id="prix-add">
+                        <span id="messagePrix" class="error-message"></span>
                     </div>
                 </div>
                 <label for="image-adress">Adresse de l'image (facultatif)</label>
                 <input type="text" id="image-adress" placeholder="      https://.....">
+                <div id="form-btns">
+                    <button id="btn-annuler">Annuler</button>
+                    <button type="submit" id="btn-ajouMod"></button>
+                </div>
 
             </form>
-            <div id="form-btns">
-                <button id="btn-annuler">Annuler</button>
-                <button id="btn-ajouMod">ere</button>
-            </div>
+
         </div>
     </main>
 </body>

@@ -372,6 +372,9 @@ select {
 .hidden-form{
     display: none;
 }
+.error-message{
+    color: red;
+}
 @media(min-width: 640px) {
     #statistic {
         display: grid;

@@ -1,4 +1,4 @@
-// import { getDataFromLocaStorage } from "./storage.js";
+import { getDataFromLocaStorage, setDataLocaStorage } from "./storage.js";
 const PlatsCards = document.querySelector('.plates-cards');
 const category = document.querySelector('#categore')
 const filter = document.querySelector('#filter')
@@ -8,7 +8,18 @@ const formulaire = document.getElementById('formilaire')
 const btnAjoute = document.getElementById('btn-ajout')
 const formTitle = document.getElementById('form-title')
 const formBtn = document.getElementById('btn-ajouMod')
+const btnEnregister = document.getElementById('btn-ajouMod')
 const formBtnAnnuler = document.getElementById('btn-annuler')
+const messageNom = document.getElementById('messageNom')
+const messagePrix = document.getElementById('messagePrix')
+const inputNom = document.getElementById('nom-plat')
+const inputPrix = document.getElementById('prix-add')
+const nomScien = document.getElementById('nom-scien')
+const categoreAdd = document.getElementById('categore-add')
+const Exposition = document.getElementById('Exposition')
+const quantite = document.getElementById('quantite')
+const prixAdd = document.getElementById('prix-add')
+const imageAdress = document.getElementById('image-adress')
 
 // const data = getDataFromLocaStorage()
 export function afficherPlants(data) {
@@ -139,19 +150,85 @@ export function searchPlants(data) {
 }
 export function AfficherFormulaireAjoute() {
     btnAjoute.addEventListener('click', () => {
-        formTitle.textContent = ''
+        
         formTitle.textContent = 'Ajouter une plante'
-        formBtn.textContent = ''
+        
         formBtn.textContent = "Ajouter à l'inventaire"
         formulaire.classList.toggle('hidden-form')
         formulaireBg.classList.toggle('hidden-form')
-
+        
+      
     })
     formulaireBg.addEventListener('click', () => {
         formulaire.classList.add('hidden-form')
         formulaireBg.classList.add('hidden-form')
     })
+    formBtnAnnuler.addEventListener('click', () => {
+        formulaire.classList.add('hidden-form')
+        formulaireBg.classList.add('hidden-form')
+    })
 }
+export function ajouteNewPlants() {
+    const data = getDataFromLocaStorage()
+  
+    data.plants.push({
+        id: Date.now(),
+        name: inputNom.value,
+        scientificName: nomScien.value,
+        category: categoreAdd.value,
+        exposition: Exposition.value,
+        watering: "Modéré",
+        quantity: quantite.value,
+        price: prixAdd.value,
+        image: imageAdress.value
+    })
+    // localStorage.clear()
+    setDataLocaStorage(data)
+    afficherPlants(data)
+    console.log(data, 'ddddddddd')
+     
+    
+}
+export function afficherNewPlants(){
+      formulaire.addEventListener('submit' , (e)=>{
+        e.preventDefault()
+        console.log('reeee')
+        regex(() => ajouteNewPlants())
+        
+        })
+}
+export function regex(func) {
+    const regexNom = /^[a-zA-Z ]{2,50}$/
+    const regexPrix = /^[0-9]+$/
+
+    let nom = false
+    let prix = false
+   console.log('eeee')
+        if (!regexNom.test(inputNom.value)) {
+            messageNom.textContent = 'Saisissez un nom de 2 à 60 caractères.'
+
+        }
+        else {
+            messageNom.textContent = ''
+            nom = true
+        }
+        if (!regexPrix.test(inputPrix.value)) {
+            messagePrix.textContent = 'Saisissez un prix unitaire supérieur à 0 DH.'
+        }
+        else {
+            messagePrix.textContent = ''
+            prix = true
+        }
+        if (nom === true && prix === true) {
+            func()
+            formulaire.classList.add('hidden-form')
+            formulaireBg.classList.add('hidden-form')
+        }
+        
+   
+
+}
+
 // export function AfficherFormulaireModifier(){
 
 // }
