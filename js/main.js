@@ -1,6 +1,6 @@
 import { fetchData } from "./api.js";
 import { getDataFromLocaStorage } from "./storage.js";
-import { afficherPlants ,  AjouteCategory ,filterByCategory,filterMulti , searchPlants} from "./plants.js";
+import { afficherPlants ,  AjouteCategory ,filterByCategory,filterMulti , searchPlants,AfficherFormulaireAjoute} from "./plants.js";
 
 let data = getDataFromLocaStorage().plants
 fetchData()
@@ -9,5 +9,6 @@ AjouteCategory(data)
 filterByCategory(data)
 filterMulti(data)
 searchPlants(data)
+AfficherFormulaireAjoute()
 // console.log(sortCroissant(data))
 // console.log(getDataFromLocaStorage().plants)

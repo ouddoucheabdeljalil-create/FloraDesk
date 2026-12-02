@@ -304,10 +304,10 @@ select {
     position: fixed;
     height: 95%;
     top: 60px;
-    display: flex;
+    /* display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
+    justify-content: center; */
     border-radius: 8px;
     padding: 0px 16px 0px 16px;
     gap: 8px;
@@ -336,15 +336,18 @@ select {
     flex-direction: column;
 }
 #form-btns{
+    margin-top: 16px;
     display: flex;
+    justify-content: center;
     gap: 8px;
 }
 #btn-ajouMod {
      height: 30px;
-    width: 60px;
+    width: auto;
     background-color: #194D3A;
     color: #FFFFFF;
      border-radius: 8px;
+     padding: 0px 8px 0px 8px;
     border: none;
     box-shadow: 5px 5px 15px 0px rgba(0, 0, 0, 0.20);
 }
@@ -366,7 +369,9 @@ select {
     opacity: 50%;
     
 }
-
+.hidden-form{
+    display: none;
+}
 @media(min-width: 640px) {
     #statistic {
         display: grid;
