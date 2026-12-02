@@ -229,7 +229,9 @@ select {
     padding: 24px 8px 8px 8px;
     /* border-bottom: #000 0.5px solid; */
 }
-
+#search{
+    padding-left: 16px;
+}
 .plat-btn {
     display: flex;
     gap: 8px;

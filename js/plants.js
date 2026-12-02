@@ -1,11 +1,13 @@
-import { getDataFromLocaStorage } from "./storage.js";
-const PlatsCards = document.querySelector('.plates-cards')
+// import { getDataFromLocaStorage } from "./storage.js";
+const PlatsCards = document.querySelector('.plates-cards');
+const category = document.querySelector('#categore')
+const filter = document.querySelector('#filter')
+const search = document.getElementById('search')
+// const data = getDataFromLocaStorage()
+export function afficherPlants(data) {
+   
 
-const data = getDataFromLocaStorage()
-export function afficherPlants() {
-    console.log(data)
-
-    data.plants.forEach((element) => {
+    data.forEach((element) => {
 
         const article = document.createElement('article')
         article.classList.add('article-plats')
@@ -46,5 +48,85 @@ export function afficherPlants() {
                 </div>`
 
         PlatsCards.appendChild(article)
+    })
+}
+export function AjouteCategory(data){
+    data.forEach((element )=>{
+        const list = document.getElementById(`${element.category}`)
+        if(!list){
+            let option = document.createElement('option')
+            option.setAttribute('id' ,`${element.category}`)
+            option.setAttribute('value', `${element.category}`)
+            option.innerHTML = element.category
+            category.appendChild(option)
+        }
+    })
+}
+export function filterByCategory(data){
+
+    category.addEventListener('click', (e) => {
+        
+       let filtered = data.filter((element)=> element.category === e.target.value)
+      if(e.target.value === 'toutes'){
+        PlatsCards.innerHTML =''
+        afficherPlants(data)
+      }
+      else{
+        PlatsCards.innerHTML = ''
+        afficherPlants(filtered)
+      }
+    })
+}
+function sortAtoZ(data){
+         return data.sort((a,b) => a.name.localeCompare(b.name))
+}
+function sortZtoA(data){
+    return data.sort((a,b) =>b.name.localeCompare(a.name))
+}
+function sortCroissant(data){
+    return data.sort((a,b) => a.price - b.price)
+}
+function sortDecroissant(data){
+    return data.sort((a,b) => b.price - a.price)
+}
+function sortQuantity(data){
+    return data.sort((a,b)=> a.quantity - b.quantity)
+}
+export function filterMulti(data){
+    filter.addEventListener('click' , (e)=>{
+        switch(e.target.value){
+            case "NomA":
+                PlatsCards.innerHTML =''
+                afficherPlants(sortAtoZ(data))
+                break;
+            case "NomZ":
+                PlatsCards.innerHTML =''
+                afficherPlants(sortZtoA(data))
+                break;
+            case "prixCR":
+                PlatsCards.innerHTML=''
+                afficherPlants(sortCroissant(data))
+                break;
+            case "pricDC" : 
+                PlatsCards.innerHTML = ''
+                afficherPlants(sortDecroissant(data))
+                break;
+            case "stock":
+                PlatsCards.innerHTML =''
+                afficherPlants(sortQuantity(data))
+                break;
+            default:
+                PlatsCards.innerHTML = ''
+                afficherPlants(data)
+                
+        }
+    })
+}
+export function searchPlants(data){
+    search.addEventListener('input' , (e) => {
+        let words = e.target.value
+        const filtred = data.filter((element) => element.name.toLowerCase().includes(words))
+       PlatsCards.innerHTML = ''
+       afficherPlants(filtred)
     })
 }
