@@ -13,12 +13,12 @@
 </head>
 
 <body>
-
+    <header>
+        <a href=""><img id="logo" src="assest/floradesk-logo-transparent.png" alt="logo"></a>
+        <button id="btn-ajout">ajoute</button>
+    </header>
     <main>
-        <header>
-            <a href=""><img id="logo" src="assest/floradesk-logo-transparent.png" alt="logo"></a>
-            <button id="btn-ajout">ajoute</button>
-        </header>
+
         <section id="statistic">
             <article class="cards">
                 <div id="leaf-icon">
@@ -26,7 +26,7 @@
                 </div>
                 <div class="card-p">
                     <p>Références</p>
-                    <p class="nomber-stati">12</p>
+                    <p class="nomber-stati" id="refernce">12</p>
                     <p>Espèces suivies</p>
                 </div>
             </article>
@@ -36,7 +36,7 @@
                 </div>
                 <div class="card-p">
                     <p>Unités en stock</p>
-                    <p class="nomber-stati">12</p>
+                    <p class="nomber-stati" id="unit-stock">12</p>
                     <p>Toutes catégories confondues</p>
                 </div>
             </article>
@@ -47,7 +47,7 @@
                 <div class="card-p">
                     <p>Valeur de l'inventaire</p>
                     <p>
-                        <spa class="nomber-stati">1000</span> DH
+                        <span class="nomber-stati" id="Total">1000</span> DH
                     </p>
                     <p>Calculée au prix unitaire</p>
                 </div>
@@ -269,7 +269,7 @@
 
         </div>
 
-        <div id="deleteModal"  class="Plants hidden">
+        <div id="deleteModal" class="Plants hidden">
             <div class="Plants-content">
 
                 <div class="delete-icon">🗑️</div>
