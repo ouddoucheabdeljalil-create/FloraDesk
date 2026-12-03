@@ -1,4 +1,5 @@
 import { getDataFromLocaStorage, setDataLocaStorage } from "./storage.js";
+import { calculTotalMoney, calculUnitStock, calculReference } from './dashboard.js'
 const PlatsCards = document.querySelector('.plates-cards');
 const category = document.querySelector('#categore')
 const filter = document.querySelector('#filter')
@@ -71,7 +72,7 @@ export function afficherPlants(data) {
                             <img src="assest/sun (2).svg" alt="">
                             <p>${element.watering}</p>
                         </div>
-                         <p ${element.quantity <= 5? 'class="ciritique"' : '' }>${element.quantity <= 5 ? '⚠️  Stock critique' : ''}</p>
+                         <p ${element.quantity <= 5 ? 'class="ciritique"' : ''}>${element.quantity <= 5 ? '⚠️  Stock critique' : ''}</p>
                     </div>
                 </div>`
 
@@ -196,6 +197,9 @@ export function ajouteNewPlants() {
     setDataLocaStorage(data)
     PlatsCards.innerHTML = ''
     afficherPlants(data)
+    calculReference(data)
+    calculTotalMoney(data)
+    calculUnitStock(data)
 
 }
 export function modifierPlants(data) {
@@ -305,12 +309,15 @@ export function SuprimerModifier(data) {
                             formDelete.classList.add('hidden')
                         }
                         if (event.target.dataset.action === 'confirm') {
-                           
+
                             const plants = data.filter(element => String(element.id) !== String(e.target.dataset.id))
                             formDelete.classList.add('hidden')
-                            setDataLocaStorage({plants})
+                            setDataLocaStorage({ plants })
                             PlatsCards.innerHTML = ''
                             afficherPlants(plants)
+                            calculReference(plants)
+                            calculTotalMoney(plants)
+                            calculUnitStock(plants)
                         }
                     })
                 }
