@@ -1,4 +1,4 @@
-import { fetchData } from "./api.js";
+import { fetchData,meteoApi } from "./api.js";
 import { getDataFromLocaStorage } from "./storage.js";
 import { afficherPlants ,  AjouteCategory ,filterByCategory,filterMulti , searchPlants,AfficherFormulaireAjoute,afficherNewPlants,SuprimerModifier } from "./plants.js";
 import { calculReference ,calculUnitStock ,calculTotalMoney} from "./dashboard.js";
