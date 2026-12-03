@@ -350,6 +350,7 @@ select {
      padding: 0px 8px 0px 8px;
     border: none;
     box-shadow: 5px 5px 15px 0px rgba(0, 0, 0, 0.20);
+    cursor: pointer;
 }
 
 #btn-annuler {
@@ -359,6 +360,7 @@ select {
     border-radius: 8px;
     border: none;
     box-shadow: 5px 5px 15px 0px rgba(0, 0, 0, 0.20);
+    cursor: pointer;
 }
 #formulaire-btn{
     position: fixed;
@@ -374,6 +376,51 @@ select {
 }
 .error-message{
     color: red;
+}
+.Plants {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.Plants.hidden {
+    display: none;
+}
+
+.Plants-content {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    width: 350px;
+    text-align: center;
+}
+
+.Plants-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#confirmDelete {
+    background: #dc3545;
+    color: white;
+}
+
+#cancelDelete {
+    background: #ddd;
 }
 @media(min-width: 640px) {
     #statistic {

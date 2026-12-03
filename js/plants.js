@@ -20,6 +20,7 @@ const Exposition = document.getElementById('Exposition')
 const quantite = document.getElementById('quantite')
 const prixAdd = document.getElementById('prix-add')
 const imageAdress = document.getElementById('image-adress')
+const formDelete = document.getElementById('deleteModal')
 let checkId = null;
 
 // const data = getDataFromLocaStorage()
@@ -47,7 +48,7 @@ export function afficherPlants(data) {
                         </div>
                         <div class="plat-btn">
                             <button class="btn-edit" data-id="${element.id}" ><img src="assest/edit (2).svg" alt="" data-action="modifier" data-id="${element.id}"></button>
-                            <button class="btn-delete" data-id="${element.id}" data-action="delete"><img src="assest/dalete.svg" alt=""></button>
+                            <button class="btn-delete" data-id="${element.id}" data-action="delete"><img src="assest/dalete.svg"  data-action="delete" data-id="${element.id}" alt=""></button>
                         </div>
                     </div>
                     <div class="plant-title">
@@ -207,15 +208,11 @@ export function modifierPlants(data) {
         return element
     })
 
-    setDataLocaStorage({plants})
-     PlatsCards.innerHTML = ''
+    setDataLocaStorage({ plants })
+    PlatsCards.innerHTML = ''
     afficherPlants(plants)
 
 }
-
-
-
-
 export function afficherNewPlants(data) {
     formulaire.addEventListener('submit', (e) => {
         e.preventDefault()
@@ -223,11 +220,11 @@ export function afficherNewPlants(data) {
         regex(() => {
             if (checkId === null) {
                 ajouteNewPlants()
-                
+
             }
             else {
                 modifierPlants(data)
-              
+
             }
 
         }, data
@@ -273,7 +270,7 @@ export function SuprimerModifier(data) {
     articlePlats.forEach((item) => {
 
         item.addEventListener('click', (e) => {
-            console.log(e.target)
+
             data.forEach((element) => {
 
                 if (e.target.closest('button') && e.target.dataset.action === "modifier" && e.target.dataset.id === String(element.id)) {
@@ -293,12 +290,27 @@ export function SuprimerModifier(data) {
 
 
                 }
+                if (e.target.closest('button') && e.target.dataset.action === "delete" && e.target.dataset.id === String(element.id)) {
+                    formDelete.classList.remove('hidden')
+                    formDelete.addEventListener('click', (event) => {
+                        if (event.target.dataset.action === 'annuler') {
+                            formDelete.classList.add('hidden')
+                        }
+                        if (event.target.dataset.action === 'confirm') {
+                           
+                            const plants = data.filter(element => String(element.id) !== String(e.target.dataset.id))
+                            formDelete.classList.add('hidden')
+                            setDataLocaStorage({plants})
+                            PlatsCards.innerHTML = ''
+                            afficherPlants(plants)
+                        }
+                    })
+                }
             })
 
         })
     })
 
 }
-// export function AfficherFormulaireModifier(){
 
-// }
+
