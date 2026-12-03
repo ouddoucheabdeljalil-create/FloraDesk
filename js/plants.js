@@ -34,9 +34,14 @@ export function afficherPlants(data) {
 
         article.innerHTML = `<div class="bg-img-bg">
                     <div class="plant-bg">
-                        <p class="img-title">${element.category}</p><img class="img-affi"
+                   
+                        <p class="img-title">${element.category}</p> 
+                       
+                    
+                        <img class="img-affi"
                             src="${element.image}"
                             alt="">
+                            
                     </div>
 
                 </div>
@@ -62,8 +67,11 @@ export function afficherPlants(data) {
                         </div>
                     </div>
                     <div class="last-plant">
-                        <img src="assest/sun (2).svg" alt="">
-                        <p>${element.watering}</p>
+                        <div>
+                            <img src="assest/sun (2).svg" alt="">
+                            <p>${element.watering}</p>
+                        </div>
+                         <p ${element.quantity <= 5? 'class="ciritique"' : '' }>${element.quantity <= 5 ? '⚠️  Stock critique' : ''}</p>
                     </div>
                 </div>`
 
