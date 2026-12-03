@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 
 <head>
     <meta charset="UTF-8">
@@ -17,6 +17,7 @@
     <main>
         <header>
             <a href=""><img id="logo" src="assest/floradesk-logo-transparent.png" alt="logo"></a>
+            <button id="btn-ajout">ajoute</button>
         </header>
         <section id="statistic">
             <article class="cards">
@@ -53,61 +54,105 @@
             </article>
         </section>
         <section id="meteo">
-            <div>
+
+            <div id="meteo-bar-search">
                 <div id="meteo-head">
                     <p>Météo de la pépinière</p>
                     <h2>Conditions locales</h2>
                     <p>La météo en direct, pour adapter l'arrosage.</p>
                 </div>
+
                 <div id="search-meteo"> <input type="search"> <button>Actualiser</button></div>
                 <p>Conditions stables : vérifiez l'humidité du sol avant d'arroser.</p>
-                <div class="metea-stati">
-                    <div class="meteo-data">
+            </div>
+            <div class="metea-stati">
+                <div class="meteo-data">
+                    <div class="icon-meteo">
+                        <img src="assest/location.svg" alt="">
+                        <p>safi</p>
+                    </div>
+                    <p id="ciel"><span>20</span> °C</p>
+                    <p>Ciel dégagé</p>
+                    <div id="meteo-wind">
                         <div class="icon-meteo">
-                            <img src="assest/location.svg" alt="">
-                            <p>safi</p>
+                            <img src="assest/wind.svg" alt="">
+                            <p><span>12</span>Km/h</p>
                         </div>
-                        <p id="ciel">20*</p>
-                        <p>Ciel dégagé</p>
-                        <div id="meteo-wind">
-                            <div class="icon-meteo">
-                                <img src="assest/wind.svg" alt="">
-                                <p><span>12</span>Km/h</p>
-                            </div>
-                            <div class="icon-meteo">
-                                <img src="assest/water-drop.svg" alt="">
-                                <p><span>2</span>mm</p>
-                            </div>
+                        <div class="icon-meteo">
+                            <img src="assest/water-drop.svg" alt="">
+                            <p><span>2</span>mm</p>
                         </div>
                     </div>
-
-                    <img src="assest/sun (2).svg" id="sun-icon" alt="">
-
                 </div>
 
+                <img src="assest/sun (2).svg" id="sun-icon" alt="">
+
             </div>
+
+
 
         </section>
         <section id="categories">
             <h2>Inventaire des plantes</h2>
-            <input type="search" placeholder="Rechercher par nom ou nom scientifique…
-">
-            <select name="" id="">
-                <option value="">Toutes les catégories</option>
-            </select>
-            <select name="" id="">
-                <option value="">Nom · A à Z</option>
-                <option value="">Nom · Z à A</option>
-                <option value="">Prix · croissant</option>
-                <option value="">Prix · décroissant</option>
-                <option value="">Stock · plus bas</option>
-                <option value="">Stock · plus haut</option>
-            </select>
-            <button>ajoute</button>
+
+            <form action="" id="cate-place">
+                <input id="search" type="search" placeholder="Rechercher par nom ou nom scientifique…">
+                <select name="" id="categore">
+                    <option value="toutes">Toutes les catégories</option>
+                </select>
+                <select name="" id="filter">
+                    <option value="default">default</option>
+                    <option value="NomA">Nom · A à Z</option>
+                    <option value="NomZ">Nom · Z à A</option>
+                    <option value="prixCR">Prix · croissant</option>
+                    <option value="pricDC">Prix · décroissant</option>
+                    <option value="stock">Stock</option>
+
+                </select>
+            </form>
+
+
         </section>
         <section class="plates-cards">
 
-            <article class="article-plats">
+            <!-- <article class="article-plats">
+                <div class="bg-img-bg">
+                    <div class="plant-bg">
+                        <p class="img-title">Arbre fruitier</p><img class="img-affi"
+                            src="https://images.unsplash.com/photo-1463320726281-696a485928c7?auto=format&fit=crop&w=600&q=80"
+                            alt="">
+                    </div>
+
+                </div>
+                <div>
+                    <div class="plant-title">
+                        <div class="card-p">
+                            <h3>Pétunia Retombant</h3>
+                            <p>Calendula officinalis</p>
+                        </div>
+                        <div class="plat-btn">
+                            <button class="btn-edit"><img src="assest/edit (2).svg" alt=""></button>
+                            <button class="btn-delete"><img src="assest/dalete.svg" alt=""></button>
+                        </div>
+                    </div>
+                    <div class="plant-title">
+                        <div>
+                            <p>Stock disponible</p>
+                            <p><span>6</span> unités</p>
+                        </div>
+                        <div>
+                            <p>Prix unitaire</p>
+                            <p><span>55</span> DH</p>
+                        </div>
+                    </div>
+                    <div class="last-plant">
+                        <img src="assest/sun (2).svg" alt="">
+                        <p>Exposition</p>
+                    </div>
+                </div>
+            </article> -->
+
+            <!--   <article class="article-plats">
                 <div class="bg-img-bg">
                     <div class="plant-bg"></div>
                 </div>
@@ -165,39 +210,92 @@
                     <img src="assest/sun (2).svg" alt="">
                     <p>Exposition</p>
                 </div>
-            </article>
-
-            <article class="article-plats">
-                <div class="bg-img-bg">
-                    <div class="plant-bg"></div>
-                </div>
-                <div class="plant-title">
-                    <div class="card-p">
-                        <h3>Pétunia Retombant</h3>
-                        <p>Calendula officinalis</p>
-                    </div>
-                    <div class="plat-btn">
-                        <button class="btn-edit"><img src="assest/edit (2).svg" alt=""></button>
-                        <button class="btn-delete"><img src="assest/dalete.svg" alt=""></button>
-                    </div>
-                </div>
-                <div class="plant-title">
-                    <div>
-                        <p>Stock disponible</p>
-                        <p>6 unités</p>
-                    </div>
-                    <div>
-                        <p>Prix unitaire</p>
-                        <p>55 DH</p>
-                    </div>
-                </div>
-                <div class="last-plant">
-                    <img src="assest/sun (2).svg" alt="">
-                    <p>Exposition</p>
-                </div>
-            </article>
+            </article> -->
         </section>
+        <div id="formulaire-btn" class="hidden-form"></div>
+        <div id="formilaire" class="hidden-form">
+            <h2 id="form-title">Ajouter une plante</h2>
+            <p>Renseignez les informations de la plante et son stock actuel.</p>
+            <form action="">
+                <div class="form-item">
+                    <div class="form-num">
+                        <label for="nom-plat">Nom de la plante</label>
+                        <input type="text" id="nom-plat" placeholder="      Ex : Lavand">
+                        <span id="messageNom" class="error-message"></span>
+                    </div>
+                    <div class="form-num">
+                        <label for="nom-scien">Nom scientifique</label>
+                        <input type="text" id="nom-scien" placeholder="      Ex : Lavandula dentata">
+                    </div>
+                </div>
+                <div class="form-item">
+                    <div>
+                        <label for="categore-add">Catégorie</label>
+                        <select name="" id="categore-add">
+                            <option value="Plante d'intérieur">Plante d'intérieur</option>
+                            <option value="Aromatique">Aromatique</option>
+                            <option value="Arbre fruitier">Arbre fruitier</option>
+                            <option value="Succulente">Succulente</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="Exposition">Exposition</label>
+                        <select name="" id="Exposition">
+                            <option value="Plein soleil">Plein soleil</option>
+                            <option value="Mi-ombre">Mi-ombre</option>
+                            <option value="Ombre">Ombre</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-item">
+                    <div class="form-num">
+                        <label for="quantite">Quantité en stock</label>
+                        <input type="number" id="quantite">
+                    </div>
+                    <div class="form-num">
+                        <label for="prix-add">Prix unitaire (DH)</label>
+                        <input type="number" id="prix-add">
+                        <span id="messagePrix" class="error-message"></span>
+                    </div>
+                </div>
+                <label for="image-adress">Adresse de l'image (facultatif)</label>
+                <input type="text" id="image-adress" placeholder="      https://.....">
+                <div id="form-btns">
+                    <button id="btn-annuler">Annuler</button>
+                    <button type="submit" id="btn-ajouMod"></button>
+                </div>
+
+            </form>
+
+        </div>
+
+        <div id="deleteModal"  class="Plants hidden">
+            <div class="Plants-content">
+
+                <div class="delete-icon">🗑️</div>
+
+                <h2>Confirmer la suppression</h2>
+
+                <p>
+                    Êtes-vous sûr de vouloir supprimer cette plante ?
+                    Cette action est irréversible.
+                </p>
+
+                <div class="Plants-buttons">
+                    <button id="cancelDelete" type="button" data-action="annuler">
+                        Annuler
+                    </button>
+
+                    <button id="confirmDelete" type="button" data-action="confirm">
+                        Supprimer
+                    </button>
+                </div>
+
+            </div>
+        </div>
+
     </main>
 </body>
+<script type="module" src="./js/main.js"></script>
 
 </html>
