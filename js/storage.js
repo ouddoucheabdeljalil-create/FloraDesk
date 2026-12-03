@@ -4,3 +4,9 @@ export  function setDataLocaStorage(data){
 export function getDataFromLocaStorage(){
    return JSON.parse(localStorage.getItem('plants'))
 }
+export function setCityMeteo(data){
+    return localStorage.setItem('city' , JSON.stringify(data))
+}
+export function getCityMeteo(){
+    return JSON.parse(localStorage.getItem('city'))
+}
