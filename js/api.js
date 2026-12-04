@@ -1,4 +1,4 @@
-import { setDataLocaStorage, setCityMeteo } from "./storage.js";
+import { setDataLocaStorage, setCityMeteo , setLatitudeMeteo} from "./storage.js";
 export async function fetchData() {
     try {
         let response = await fetch('./data/plants.json')
@@ -29,12 +29,12 @@ export async function meteoCity(city) {
         console.error('fetch Api météo de city : ', error)
     }
 }
-export async function meteoLitutude() {
+export async function meteoLitutude(latitude , longitude) {
     try {
-        const response = await fetch('https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,wind_speed_10m,precipitation')
+        const response = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,wind_speed_10m,precipitation`)
         if (!response.ok) throw new Error(response.status)
             let data = await response.json()
-
+        setLatitudeMeteo(data)
     }
     catch(error){
         console.error('fetch Api météo de latitude et longitude' , error)
