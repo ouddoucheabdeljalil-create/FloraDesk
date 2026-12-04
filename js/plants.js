@@ -104,6 +104,7 @@ export function filterByCategory(data) {
         else {
             PlatsCards.innerHTML = ''
             afficherPlants(filtered)
+            searchPlants(filtered)
         }
     })
 }
@@ -171,6 +172,7 @@ export function searchPlants(data) {
         }
         PlatsCards.innerHTML = ''
         afficherPlants(filtred)
+        filterMulti(filtred)
     })
 }
 export function AfficherFormulaireAjoute() {
