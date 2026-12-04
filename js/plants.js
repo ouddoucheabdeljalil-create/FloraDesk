@@ -195,7 +195,7 @@ export function ajouteNewPlants() {
     // localStorage.clear()
     setDataLocaStorage(data)
     PlatsCards.innerHTML = ''
-    afficherPlants(data)
+    afficherPlants(data.plants)
 
 }
 export function modifierPlants(data) {
