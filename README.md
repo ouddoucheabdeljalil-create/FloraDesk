@@ -39,5 +39,5 @@ FLORADESK
 
 ## Déploiement
 L'application peut être déployée avec :
-- Vercel
-- GitHub Pages
+- Vercel : https://floradesk-tau.vercel.app/
+- GitHub Pages : https://ouddoucheabdeljalil-create.github.io/FloraDesk/
