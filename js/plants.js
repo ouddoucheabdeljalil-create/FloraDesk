@@ -110,10 +110,11 @@ export function filterByCategory(data) {
         }
     })
     let catego = getCategory()
-    category.value = catego
+    
     if (catego === 'toutes') {
         afficherPlants(data);
     } else {
+        category.value = catego
         let filtered = data.filter(element => element.category === catego);
 
         afficherPlants(filtered);
