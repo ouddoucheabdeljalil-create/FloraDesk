@@ -14,6 +14,7 @@ const formBtnAnnuler = document.getElementById('btn-annuler')
 const messageNom = document.getElementById('messageNom')
 const messagePrix = document.getElementById('messagePrix')
 const inputNom = document.getElementById('nom-plat')
+const formAjoute = document.getElementById('form-modAjo')
 const inputPrix = document.getElementById('prix-add')
 const nomScien = document.getElementById('nom-scien')
 const categoreAdd = document.getElementById('categore-add')
@@ -161,6 +162,7 @@ export function searchPlants(data) {
 }
 export function AfficherFormulaireAjoute() {
     btnAjoute.addEventListener('click', () => {
+        formAjoute.reset()
         checkId = null
         formTitle.textContent = 'Ajouter une plante'
 
@@ -180,9 +182,9 @@ export function AfficherFormulaireAjoute() {
     })
 }
 export function ajouteNewPlants() {
-    const data = getDataFromLocaStorage()
+    const Newdata = getDataFromLocaStorage()
 
-    data.plants.push({
+    Newdata.plants.push({
         id: Date.now(),
         name: inputNom.value,
         scientificName: nomScien.value,
@@ -194,12 +196,12 @@ export function ajouteNewPlants() {
         image: imageAdress.value
     })
     // localStorage.clear()
-    setDataLocaStorage(data)
+    setDataLocaStorage(Newdata)
     PlatsCards.innerHTML = ''
-    afficherPlants(data)
-    calculReference(data)
-    calculTotalMoney(data)
-    calculUnitStock(data)
+    afficherPlants(Newdata.plants)
+    // calculReference(data)
+    // calculTotalMoney(data)
+    // calculUnitStock(data)
 
 }
 export function modifierPlants(data) {
@@ -232,21 +234,26 @@ export function afficherNewPlants(data) {
         regex(() => {
             if (checkId === null) {
                 ajouteNewPlants()
+                calculTotalMoney(getDataFromLocaStorage().plants)
+                calculReference(getDataFromLocaStorage().plants)
+                calculUnitStock(getDataFromLocaStorage().plants)
+
 
             }
             else {
                 modifierPlants(data)
+               
 
             }
 
-        }, data
+        }
 
         )
 
 
     })
 }
-export function regex(func, data) {
+export function regex(func) {
     const regexNom = /^[a-zA-Z ]{2,50}$/
     const regexPrix = /^[0-9]+$/
 
@@ -278,54 +285,53 @@ export function regex(func, data) {
 
 }
 export function SuprimerModifier(data) {
-    const articlePlats = document.querySelectorAll('.article-plats')
-    articlePlats.forEach((item) => {
 
-        item.addEventListener('click', (e) => {
+    PlatsCards.addEventListener('click', (e) => {
 
-            data.forEach((element) => {
+        data.forEach((element) => {
 
-                if (e.target.closest('button') && e.target.dataset.action === "modifier" && e.target.dataset.id === String(element.id)) {
-                    console.log('rrrrrrrrr')
-                    checkId = element.id
-                    formTitle.textContent = 'Modifier la plante'
-                    formBtn.textContent = "Enregistrer les modifications"
-                    formulaire.classList.toggle('hidden-form')
-                    formulaireBg.classList.toggle('hidden-form')
-                    inputNom.value = element.name
-                    nomScien.value = element.scientificName
-                    categoreAdd.value = element.category
-                    Exposition.value = element.exposition
-                    quantite.value = element.quantity
-                    prixAdd.value = element.price
-                    imageAdress.value = element.image
+            if (e.target.closest('button') && e.target.dataset.action === "modifier" && e.target.dataset.id === String(element.id)) {
+                console.log('rrrrrrrrr')
+                checkId = element.id
+                formTitle.textContent = 'Modifier la plante'
+                formBtn.textContent = "Enregistrer les modifications"
+                formulaire.classList.toggle('hidden-form')
+                formulaireBg.classList.toggle('hidden-form')
+                inputNom.value = element.name
+                nomScien.value = element.scientificName
+                categoreAdd.value = element.category
+                Exposition.value = element.exposition
+                quantite.value = element.quantity
+                prixAdd.value = element.price
+                imageAdress.value = element.image
 
 
-                }
-                if (e.target.closest('button') && e.target.dataset.action === "delete" && e.target.dataset.id === String(element.id)) {
-                    formDelete.classList.remove('hidden')
-                    formDelete.addEventListener('click', (event) => {
-                        if (event.target.dataset.action === 'annuler') {
-                            formDelete.classList.add('hidden')
-                        }
-                        if (event.target.dataset.action === 'confirm') {
+            }
+            if (e.target.closest('button') && e.target.dataset.action === "delete" && e.target.dataset.id === String(element.id)) {
+                formDelete.classList.remove('hidden')
+                formDelete.addEventListener('click', (event) => {
+                    if (event.target.dataset.action === 'annuler') {
+                        formDelete.classList.add('hidden')
+                    }
+                    if (event.target.dataset.action === 'confirm') {
 
-                            const plants = data.filter(element => String(element.id) !== String(e.target.dataset.id))
-                            formDelete.classList.add('hidden')
-                            setDataLocaStorage({ plants })
-                            PlatsCards.innerHTML = ''
-                            afficherPlants(plants)
-                            calculReference(plants)
-                            calculTotalMoney(plants)
-                            calculUnitStock(plants)
-                        }
-                    })
-                }
-            })
+                        const plants = getDataFromLocaStorage().plants.filter(element => String(element.id) !== String(e.target.dataset.id))
+                        formDelete.classList.add('hidden')
+                        setDataLocaStorage({ plants })
+                        PlatsCards.innerHTML = ''
 
+                        afficherPlants(getDataFromLocaStorage().plants)
+                        console.log(getDataFromLocaStorage().plants)
+                        calculTotalMoney(getDataFromLocaStorage().plants)
+                        calculReference(getDataFromLocaStorage().plants)
+                        calculUnitStock(getDataFromLocaStorage().plants)
+                    }
+                })
+            }
         })
+
     })
 
-}
 
+}
 

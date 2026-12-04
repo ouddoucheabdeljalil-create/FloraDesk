@@ -62,30 +62,31 @@
                     <p>La météo en direct, pour adapter l'arrosage.</p>
                 </div>
 
-                <div id="search-meteo"> <input type="search"> <button>Actualiser</button></div>
+                <div id="search-meteo"> <input type="search" id="search-city"> <button
+                        id="meteo-btn">Actualiser</button></div>
                 <p>Conditions stables : vérifiez l'humidité du sol avant d'arroser.</p>
             </div>
             <div class="metea-stati">
                 <div class="meteo-data">
                     <div class="icon-meteo">
                         <img src="assest/location.svg" alt="">
-                        <p>safi</p>
+                        <p id="city"></p>
                     </div>
-                    <p id="ciel"><span>20</span> °C</p>
+                    <p id="ciel"><span id="degree"></span> °C</p>
                     <p>Ciel dégagé</p>
-                    <div id="meteo-wind">
-                        <div class="icon-meteo">
-                            <img src="assest/wind.svg" alt="">
-                            <p><span>12</span>Km/h</p>
-                        </div>
-                        <div class="icon-meteo">
-                            <img src="assest/water-drop.svg" alt="">
-                            <p><span>2</span>mm</p>
-                        </div>
+
+                </div>
+                <div id="meteo-wind">
+                    <div class="icon-meteo">
+                        <img src="assest/wind.svg" alt="">
+                        <p><span id="wind"></span>Km/h</p>
+                    </div>
+                    <div class="icon-meteo">
+                        <img src="assest/water-drop.svg" alt="">
+                        <p><span id="Humidity"></span>mm</p>
                     </div>
                 </div>
 
-                <img src="assest/sun (2).svg" id="sun-icon" alt="">
 
             </div>
 
@@ -216,7 +217,7 @@
         <div id="formilaire" class="hidden-form">
             <h2 id="form-title">Ajouter une plante</h2>
             <p>Renseignez les informations de la plante et son stock actuel.</p>
-            <form action="">
+            <form action="" id="form-modAjo">
                 <div class="form-item">
                     <div class="form-num">
                         <label for="nom-plat">Nom de la plante</label>
