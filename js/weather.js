@@ -5,12 +5,12 @@ const btnMeteo = document.getElementById('meteo-btn')
 
 
 export function afficherMeteo() {
-    btnMeteo.addEventListener('click', (e) => {
+    btnMeteo.addEventListener('click', async(e) => {
 
-        meteoCity(searchMeteo.value)
+        await meteoCity(searchMeteo.value)
         let city = getCityMeteo()
 
-        meteoLitutude(city.results[0].latitude, city.results[0].longitude)
+       await meteoLitutude(city.results[0].latitude, city.results[0].longitude)
 
         document.getElementById('city').textContent = city.results[0].name
         document.getElementById('degree').textContent = getLatitudeMeteo().current.temperature_2m
@@ -23,8 +23,8 @@ export function afficherMeteo() {
 export function keepAfficherMeteoAfterRefresh() {
 
 
-    let cityMeteo  = getCityMeteo()
-    let dataMeteo = getLatitudeMeteo()
+    let cityMeteo  =  getCityMeteo()
+    let dataMeteo =  getLatitudeMeteo()
     if (cityMeteo && dataMeteo) {
 
         document.getElementById('city').textContent = cityMeteo.results[0].name
