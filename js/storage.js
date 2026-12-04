@@ -22,3 +22,9 @@ export function setCategory(data){
 export function getCategory(){
     return localStorage.getItem('category')
 }
+export function setTrie(data){
+    return localStorage.setItem('trie' , data)
+}
+export function getTrie(){
+    return localStorage.getItem('trie')
+}

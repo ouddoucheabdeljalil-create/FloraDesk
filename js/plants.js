@@ -1,4 +1,4 @@
-import { getDataFromLocaStorage, setDataLocaStorage, setCategory, getCategory } from "./storage.js";
+import { getDataFromLocaStorage, setDataLocaStorage, setCategory, getCategory, getTrie, setTrie } from "./storage.js";
 import { calculTotalMoney, calculUnitStock, calculReference } from './dashboard.js'
 const PlatsCards = document.querySelector('.plates-cards');
 const category = document.querySelector('#categore')
@@ -136,10 +136,11 @@ function sortDecroissant(data) {
 function sortQuantity(data) {
     return data.sort((a, b) => a.quantity - b.quantity)
 }
+
 export function filterMulti(data) {
-    let trie = ''
+
     filter.addEventListener('click', (e) => {
-        trie = e.target.value
+
         switch (e.target.value) {
             case "NomA":
                 PlatsCards.innerHTML = ''
@@ -166,8 +167,40 @@ export function filterMulti(data) {
                 afficherPlants(data)
 
         }
+        setTrie(e.target.value)
     })
-    
+    let sorted = getTrie()
+    switch (sorted) {
+        case "NomA":
+            PlatsCards.innerHTML = ''
+            afficherPlants(sortAtoZ(data))
+            break;
+        case "NomZ":
+            PlatsCards.innerHTML = ''
+            afficherPlants(sortZtoA(data))
+            break;
+        case "prixCR":
+            PlatsCards.innerHTML = ''
+            afficherPlants(sortCroissant(data))
+            break;
+        case "pricDC":
+            PlatsCards.innerHTML = ''
+            afficherPlants(sortDecroissant(data))
+            break;
+        case "stock":
+            PlatsCards.innerHTML = ''
+            afficherPlants(sortQuantity(data))
+            break;
+        default:
+            PlatsCards.innerHTML = ''
+            afficherPlants(data)
+
+    }
+
+
+
+
+
 }
 export function searchPlants(data) {
     search.addEventListener('input', (e) => {
@@ -176,7 +209,6 @@ export function searchPlants(data) {
         console.log(typeof (filtred))
         console.log(filtred)
         if (filtred.length === 0) {
-            console.log('ffff')
             document.getElementById('empty-state').classList.remove('hidden')
             document.getElementById('btn-reset').addEventListener('click', () => {
                 search.value = ''
