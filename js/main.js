@@ -19,18 +19,3 @@ SuprimerModifier(data)
 calculReference(data)
 calculUnitStock(data)
 calculTotalMoney(data)
-
-afficherMeteo()
-// function affichier(){
-//     const cityMeteo = document.getElementById('city')
-    
-// const degree = document.getElementById('degree')
-// cityMeteo.textContent = getCityMeteo().results[0].name
-// degree.textContent =getCityMeteo().results[0].elevation
-
-// }
-// affichier()
-// ajouteNewPlants(()=> regex())
-// ajouteNewPlants()
-// console.log(sortCroissant(data))
-// console.log(getDataFromLocaStorage().plants)

@@ -72,7 +72,7 @@ export function afficherPlants(data) {
                             <img src="assest/sun (2).svg" alt="">
                             <p>${element.watering}</p>
                         </div>
-                         <p ${element.quantity <= 5? 'class="ciritique"' : '' }>${element.quantity <= 5 ? '⚠️  Stock critique' : ''}</p>
+                         <p ${element.quantity <= 5 ? 'class="ciritique"' : ''}>${element.quantity <= 5 ? '⚠️  Stock critique' : ''}</p>
                     </div>
                 </div>`
 
@@ -197,7 +197,7 @@ export function ajouteNewPlants() {
     // localStorage.clear()
     setDataLocaStorage(data)
     PlatsCards.innerHTML = ''
-    afficherPlants(data)
+    afficherPlants(data.plants)
 
 }
 export function modifierPlants(data) {
@@ -276,52 +276,48 @@ export function regex(func) {
 
 }
 export function SuprimerModifier(data) {
-    const articlePlats = document.querySelectorAll('.article-plats')
-    articlePlats.forEach((item) => {
 
-        item.addEventListener('click', (e) => {
+    PlatsCards.addEventListener('click', (e) => {
 
-            data.forEach((element) => {
+        data.forEach((element) => {
 
-                if (e.target.closest('button') && e.target.dataset.action === "modifier" && e.target.dataset.id === String(element.id)) {
-                    console.log('rrrrrrrrr')
-                    checkId = element.id
-                    formTitle.textContent = 'Modifier la plante'
-                    formBtn.textContent = "Enregistrer les modifications"
-                    formulaire.classList.toggle('hidden-form')
-                    formulaireBg.classList.toggle('hidden-form')
-
-
-                    inputNom.value = element.name
-                    nomScien.value = element.scientificName
-                    categoreAdd.value = element.category
-                    Exposition.value = element.exposition
-                    quantite.value = element.quantity
-                    prixAdd.value = element.price
-                    imageAdress.value = element.image
+            if (e.target.closest('button') && e.target.dataset.action === "modifier" && e.target.dataset.id === String(element.id)) {
+                console.log('rrrrrrrrr')
+                checkId = element.id
+                formTitle.textContent = 'Modifier la plante'
+                formBtn.textContent = "Enregistrer les modifications"
+                formulaire.classList.toggle('hidden-form')
+                formulaireBg.classList.toggle('hidden-form')
+                inputNom.value = element.name
+                nomScien.value = element.scientificName
+                categoreAdd.value = element.category
+                Exposition.value = element.exposition
+                quantite.value = element.quantity
+                prixAdd.value = element.price
+                imageAdress.value = element.image
 
 
-                }
-                if (e.target.closest('button') && e.target.dataset.action === "delete" && e.target.dataset.id === String(element.id)) {
-                    formDelete.classList.remove('hidden')
-                    formDelete.addEventListener('click', (event) => {
-                        if (event.target.dataset.action === 'annuler') {
-                            formDelete.classList.add('hidden')
-                        }
-                        if (event.target.dataset.action === 'confirm') {
-                           
-                            const plants = data.filter(element => String(element.id) !== String(e.target.dataset.id))
-                            formDelete.classList.add('hidden')
-                            setDataLocaStorage({plants})
-                            PlatsCards.innerHTML = ''
-                            afficherPlants(plants)
-                        }
-                    })
-                }
-            })
+            }
+            if (e.target.closest('button') && e.target.dataset.action === "delete" && e.target.dataset.id === String(element.id)) {
+                formDelete.classList.remove('hidden')
+                formDelete.addEventListener('click', (event) => {
+                    if (event.target.dataset.action === 'annuler') {
+                        formDelete.classList.add('hidden')
+                    }
+                    if (event.target.dataset.action === 'confirm') {
 
+                        const plants = data.filter(element => String(element.id) !== String(e.target.dataset.id))
+                        formDelete.classList.add('hidden')
+                        setDataLocaStorage({ plants })
+                        PlatsCards.innerHTML = ''
+                        afficherPlants(plants)
+                    }
+                })
+            }
         })
+
     })
+
 
 }
 
