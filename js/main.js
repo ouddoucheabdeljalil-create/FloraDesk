@@ -8,11 +8,12 @@ fetchData()
 meteoCity()
 let data = getDataFromLocaStorage().plants
 console.log(data)
-afficherPlants(data)
+
 AjouteCategory(data)
 filterByCategory(data)
 filterMulti(data)
 searchPlants(data)
+afficherPlants(data)
 AfficherFormulaireAjoute()
 afficherNewPlants(data)
 SuprimerModifier(data)

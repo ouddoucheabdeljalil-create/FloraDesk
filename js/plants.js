@@ -1,4 +1,4 @@
-import { getDataFromLocaStorage, setDataLocaStorage } from "./storage.js";
+import { getDataFromLocaStorage, setDataLocaStorage, setCategory, getCategory } from "./storage.js";
 import { calculTotalMoney, calculUnitStock, calculReference } from './dashboard.js'
 const PlatsCards = document.querySelector('.plates-cards');
 const category = document.querySelector('#categore')
@@ -100,13 +100,26 @@ export function filterByCategory(data) {
         if (e.target.value === 'toutes') {
             PlatsCards.innerHTML = ''
             afficherPlants(data)
+            setCategory(e.target.value)
         }
         else {
             PlatsCards.innerHTML = ''
             afficherPlants(filtered)
             searchPlants(filtered)
+            setCategory(e.target.value)
         }
     })
+    let catego = getCategory()
+    category.value = catego
+    if (catego === 'toutes') {
+        afficherPlants(data);
+    } else {
+        let filtered = data.filter(element => element.category === catego);
+
+        afficherPlants(filtered);
+    }
+
+
 }
 function sortAtoZ(data) {
     return data.sort((a, b) => a.name.localeCompare(b.name))
@@ -124,7 +137,9 @@ function sortQuantity(data) {
     return data.sort((a, b) => a.quantity - b.quantity)
 }
 export function filterMulti(data) {
+    let trie = ''
     filter.addEventListener('click', (e) => {
+        trie = e.target.value
         switch (e.target.value) {
             case "NomA":
                 PlatsCards.innerHTML = ''
@@ -152,23 +167,24 @@ export function filterMulti(data) {
 
         }
     })
+    
 }
 export function searchPlants(data) {
     search.addEventListener('input', (e) => {
         let words = e.target.value.toLowerCase().trim()
         const filtred = data.filter((element) => element.name.toLowerCase().includes(words))
-        console.log(typeof(filtred))
+        console.log(typeof (filtred))
         console.log(filtred)
-        if(filtred.length === 0){
+        if (filtred.length === 0) {
             console.log('ffff')
             document.getElementById('empty-state').classList.remove('hidden')
-            document.getElementById('btn-reset').addEventListener('click',() =>{
-               search.value = ''
+            document.getElementById('btn-reset').addEventListener('click', () => {
+                search.value = ''
                 afficherPlants(getDataFromLocaStorage().plants)
             })
         }
-        else{
-             document.getElementById('empty-state').classList.add('hidden')
+        else {
+            document.getElementById('empty-state').classList.add('hidden')
         }
         PlatsCards.innerHTML = ''
         afficherPlants(filtred)
@@ -257,7 +273,7 @@ export function afficherNewPlants(data) {
             }
             else {
                 modifierPlants(data)
-               
+
 
             }
 

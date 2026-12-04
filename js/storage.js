@@ -16,3 +16,9 @@ export function setLatitudeMeteo(data){
 export function getLatitudeMeteo(){
     return JSON.parse(localStorage.getItem('latitude'))
 }
+export function setCategory(data){
+    return localStorage.setItem('category' , data)
+}
+export function getCategory(){
+    return localStorage.getItem('category')
+}
