@@ -1,4 +1,5 @@
 import { getDataFromLocaStorage, setDataLocaStorage } from "./storage.js";
+import { calculTotalMoney, calculUnitStock, calculReference } from './dashboard.js'
 const PlatsCards = document.querySelector('.plates-cards');
 const category = document.querySelector('#categore')
 const filter = document.querySelector('#filter')
@@ -181,9 +182,9 @@ export function AfficherFormulaireAjoute() {
     })
 }
 export function ajouteNewPlants() {
-    const data = getDataFromLocaStorage()
-    
-    data.plants.push({
+    const Newdata = getDataFromLocaStorage()
+
+    Newdata.plants.push({
         id: Date.now(),
         name: inputNom.value,
         scientificName: nomScien.value,
@@ -195,9 +196,12 @@ export function ajouteNewPlants() {
         image: imageAdress.value
     })
     // localStorage.clear()
-    setDataLocaStorage(data)
+    setDataLocaStorage(Newdata)
     PlatsCards.innerHTML = ''
-    afficherPlants(data.plants)
+    afficherPlants(Newdata.plants)
+    // calculReference(data)
+    // calculTotalMoney(data)
+    // calculUnitStock(data)
 
 }
 export function modifierPlants(data) {
@@ -230,10 +234,15 @@ export function afficherNewPlants(data) {
         regex(() => {
             if (checkId === null) {
                 ajouteNewPlants()
+                calculTotalMoney(getDataFromLocaStorage().plants)
+                calculReference(getDataFromLocaStorage().plants)
+                calculUnitStock(getDataFromLocaStorage().plants)
+
 
             }
             else {
                 modifierPlants(data)
+               
 
             }
 
@@ -306,11 +315,16 @@ export function SuprimerModifier(data) {
                     }
                     if (event.target.dataset.action === 'confirm') {
 
-                        const plants = data.filter(element => String(element.id) !== String(e.target.dataset.id))
+                        const plants = getDataFromLocaStorage().plants.filter(element => String(element.id) !== String(e.target.dataset.id))
                         formDelete.classList.add('hidden')
                         setDataLocaStorage({ plants })
                         PlatsCards.innerHTML = ''
-                        afficherPlants(plants)
+
+                        afficherPlants(getDataFromLocaStorage().plants)
+                        console.log(getDataFromLocaStorage().plants)
+                        calculTotalMoney(getDataFromLocaStorage().plants)
+                        calculReference(getDataFromLocaStorage().plants)
+                        calculUnitStock(getDataFromLocaStorage().plants)
                     }
                 })
             }
@@ -320,5 +334,4 @@ export function SuprimerModifier(data) {
 
 
 }
-
 
