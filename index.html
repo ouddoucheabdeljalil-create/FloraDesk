@@ -121,7 +121,7 @@
         </section>
 
 
-        
+
         <div id="formulaire-btn" class="hidden-form"></div>
         <div id="formilaire" class="hidden-form">
             <h2 id="form-title">Ajouter une plante</h2>
@@ -161,6 +161,7 @@
                     <div class="form-num">
                         <label for="quantite">Quantité en stock</label>
                         <input type="number" id="quantite">
+                         <span id="messageQuantite" class="error-message"></span>
                     </div>
                     <div class="form-num">
                         <label for="prix-add">Prix unitaire (DH)</label>
@@ -170,6 +171,7 @@
                 </div>
                 <label for="image-adress">Adresse de l'image (facultatif)</label>
                 <input type="text" id="image-adress" placeholder="      https://.....">
+                  <span id="messageLink" class="error-message"></span>
                 <div id="form-btns">
                     <button id="btn-annuler">Annuler</button>
                     <button type="submit" id="btn-ajouMod"></button>

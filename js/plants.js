@@ -258,13 +258,10 @@ export function ajouteNewPlants() {
         price: prixAdd.value,
         image: imageAdress.value
     })
-    // localStorage.clear()
+
     setDataLocaStorage(Newdata)
     PlatsCards.innerHTML = ''
     afficherPlants(Newdata.plants)
-    // calculReference(data)
-    // calculTotalMoney(data)
-    // calculUnitStock(data)
 
 }
 export function modifierPlants(data) {
@@ -300,28 +297,25 @@ export function afficherNewPlants(data) {
                 calculTotalMoney(getDataFromLocaStorage().plants)
                 calculReference(getDataFromLocaStorage().plants)
                 calculUnitStock(getDataFromLocaStorage().plants)
-
-
             }
             else {
                 modifierPlants(data)
-
-
             }
 
-        }
-
-        )
-
-
+        })
     })
 }
 export function regex(func) {
     const regexNom = /^[a-zA-Z ]{2,50}$/
     const regexPrix = /^[0-9]+$/
+    const regexQantite = /^\d+$/
+    const regexLink = /^https?:\/\/.+\..+$/
+    
 
     let nom = false
     let prix = false
+    let quantite = false
+    let link = false
 
     if (!regexNom.test(inputNom.value)) {
         messageNom.textContent = 'Saisissez un nom de 2 à 60 caractères.'
@@ -338,7 +332,21 @@ export function regex(func) {
         messagePrix.textContent = ''
         prix = true
     }
-    if (nom === true && prix === true) {
+    if(!regexQantite.test(document.getElementById('quantite').value)){
+        document.getElementById('messageQuantite').textContent = "La quantité doit être un nombre entier positif ou nul."
+    }
+    else{
+        document.getElementById('messageQuantite').textContent = ''
+        quantite =true
+    }
+    if(!regexLink.test(document.getElementById('image-adress').value)){
+        document.getElementById('messageLink').textContent = "Saisissez une adresse d'image valide."
+    }
+    else{
+         document.getElementById('messageLink').textContent = ''
+         link = true
+    }
+    if (nom === true && prix === true && quantite ===true) {
         func()
         formulaire.classList.add('hidden-form')
         formulaireBg.classList.add('hidden-form')
