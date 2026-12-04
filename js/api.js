@@ -22,8 +22,13 @@ export async function meteoCity(city) {
         let response = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${city}&count=1&language=fr`)
         if (!response.ok) throw new Error(response.status)
         let data = await response.json()
-
-        setCityMeteo(data)
+    console.log(city)
+        if(city.trim() === '' || city === undefined ){
+            return
+        }else{
+              setCityMeteo(data)
+        }
+      
     }
     catch (error) {
         console.error('fetch Api météo de city : ', error)

@@ -2,7 +2,7 @@ import { fetchData,meteoCity } from "./api.js";
 import { getDataFromLocaStorage,getCityMeteo } from "./storage.js";
 import { afficherPlants ,  AjouteCategory ,filterByCategory,filterMulti , searchPlants,AfficherFormulaireAjoute,afficherNewPlants,SuprimerModifier } from "./plants.js";
 import { calculReference ,calculUnitStock ,calculTotalMoney} from "./dashboard.js";
-import { afficherMeteo } from "./weather.js";
+import { afficherMeteo  , keepAfficherMeteoAfterRefresh} from "./weather.js";
 fetchData()
 // meteoApi()
 meteoCity()
@@ -19,3 +19,5 @@ SuprimerModifier(data)
 calculReference(data)
 calculUnitStock(data)
 calculTotalMoney(data)
+afficherMeteo()
+keepAfficherMeteoAfterRefresh()
