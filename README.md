@@ -37,7 +37,7 @@ FLORADESK
 └── style.css
 ```
 ## captures d'écran
-![Aperçu de FloraDesk](assest/Capture d'écran 2026-12-04 234207.png)
+![Aperçu de FloraDesk](assest/Capture.png)
 ## Déploiement
 L'application peut être déployée avec :
 - Vercel : https://floradesk-tau.vercel.app/
