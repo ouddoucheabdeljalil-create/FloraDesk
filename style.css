@@ -426,12 +426,12 @@ select {
     gap: 10px;
 }
 
-button {
+/* button {
     padding: 10px 15px;
     border: none;
     border-radius: 5px;
     cursor: pointer;
-}
+} */
 
 #confirmDelete {
     background: #dc3545;
@@ -441,6 +441,60 @@ button {
 #cancelDelete {
     background: #ddd;
 }
+#empty-state {
+    background-color: #FFFFFF;
+    border: 1px solid #D5E4D8;
+    border-radius: 12px;
+    padding: 40px 20px;
+    margin: 20px 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+
+    text-align: center;
+}
+
+.empty-icon {
+    background-color: #E2F2E5;
+    color: #194D3A;
+    padding: 18px;
+    border-radius: 12px;
+    font-size: 28px;
+}
+
+#empty-state h2 {
+    color: #194D3A;
+    font-size: 22px;
+    margin: 0;
+}
+
+#empty-state p {
+    color: #64746A;
+    font-size: 15px;
+    margin: 0;
+    line-height: 1.6;
+}
+
+#btn-reset {
+    background-color: #194D3A;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 20px;
+    margin-top: 8px;
+    cursor: pointer;
+}
+
+#btn-reset:hover {
+    background-color: #27664D;
+}
+
+.hidden{
+    display: none !important;
+}
+
 @media(min-width: 640px) {
     #statistic {
         display: grid;
@@ -475,6 +529,7 @@ button {
     #formilaire{
         left: 20%;
     }
+   
 }
 
 @media(min-width: 1024px) {

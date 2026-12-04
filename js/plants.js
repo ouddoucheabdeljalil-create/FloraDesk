@@ -154,8 +154,21 @@ export function filterMulti(data) {
 }
 export function searchPlants(data) {
     search.addEventListener('input', (e) => {
-        let words = e.target.value
+        let words = e.target.value.toLowerCase().trim()
         const filtred = data.filter((element) => element.name.toLowerCase().includes(words))
+        console.log(typeof(filtred))
+        console.log(filtred)
+        if(filtred.length === 0){
+            console.log('ffff')
+            document.getElementById('empty-state').classList.remove('hidden')
+            document.getElementById('btn-reset').addEventListener('click',() =>{
+               search.value = ''
+                afficherPlants(getDataFromLocaStorage().plants)
+            })
+        }
+        else{
+             document.getElementById('empty-state').classList.add('hidden')
+        }
         PlatsCards.innerHTML = ''
         afficherPlants(filtred)
     })
