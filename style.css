@@ -149,9 +149,7 @@ main {
 
 }
 
-#meteo img {
-    height: 18px;
-}
+
 
 #ciel {
     font-weight: bold;
@@ -175,7 +173,8 @@ main {
 
 #meteo-wind {
     display: flex;
-    gap: 8px;
+    flex-direction: column;
+    gap: 12px;
 }
 
 #categories {
@@ -494,6 +493,7 @@ button {
 
     .metea-stati {
         width: 35%;
+          justify-content: space-around;
     }
 
     #cate-place {
