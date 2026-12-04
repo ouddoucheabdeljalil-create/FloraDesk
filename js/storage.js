@@ -1,0 +1,18 @@
+export  function setDataLocaStorage(data){
+   return localStorage.setItem('plants' , JSON.stringify(data))
+}
+export function getDataFromLocaStorage(){
+   return JSON.parse(localStorage.getItem('plants'))
+}
+export function setCityMeteo(data){
+    return localStorage.setItem('city' , JSON.stringify(data))
+}
+export function getCityMeteo(){
+    return JSON.parse(localStorage.getItem('city'))
+}
+export function setLatitudeMeteo(data){
+    return localStorage.setItem('latitude' , JSON.stringify(data))
+}
+export function getLatitudeMeteo(){
+    return JSON.parse(localStorage.getItem('latitude'))
+}
