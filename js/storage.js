@@ -10,3 +10,9 @@ export function setCityMeteo(data){
 export function getCityMeteo(){
     return JSON.parse(localStorage.getItem('city'))
 }
+export function setLatitudeMeteo(data){
+    return localStorage.setItem('latitude' , JSON.stringify(data))
+}
+export function getLatitudeMeteo(){
+    return JSON.parse(localStorage.getItem('latitude'))
+}
