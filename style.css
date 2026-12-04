@@ -1,0 +1,582 @@
+* {
+    padding: 0px;
+    margin: 0px;
+}
+
+body {
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+ 
+}
+
+p {
+    color: #5c7264;
+}
+
+h1,
+h2,
+h3 {
+    color: #26352D;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #FFFFFF;
+    position: sticky;
+    z-index: 2;
+    top: 0px;
+    height: 60px;
+    box-shadow: 2px 21px 45px 0px rgba(0, 0, 0, 0.20);
+}
+
+main {
+    background-color: #F7F8F3;
+    width: 100%;
+}
+
+#logo {
+    height: 50px;
+    width: auto;
+}
+
+.icons {
+    height: 32px;
+    width: auto;
+}
+
+.cards {
+    background-color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    padding-left: 32px;
+    border-radius: 12px;
+    height: 116px;
+    box-shadow: 2px 21px 45px 0px rgba(0, 0, 0, 0.20);
+}
+
+#statistic {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin: 16px;
+}
+
+.card-p {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+#leaf-icon {
+    background-color: #d7f3d9;
+    height: 46px;
+    width: 46px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 12px;
+}
+
+#package-icon {
+    background-color: #f8f0bc;
+    height: 46px;
+    width: 46px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 12px;
+}
+
+#money-icon {
+    background-color: #ffe4da;
+    height: 46px;
+    width: 46px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 12px;
+}
+
+.nomber-stati {
+    color: #000;
+    font-size: x-large;
+    font-weight: bold;
+}
+
+#meteo {
+    background-color: #c1f2c4;
+    margin: 16px;
+    border-radius: 12px;
+    padding: 16px;
+}
+
+#meteo-head {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+#search-meteo {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+
+#search-meteo input {
+    width: 100%;
+    height: 40px;
+    border: none;
+    border-radius: 8px;
+}
+
+#search-meteo button {
+    width: 80%;
+    height: 30px;
+    border-radius: 8px;
+    border: none;
+    background-color: #E6EEE8;
+    color: #194D3A;
+}
+
+.icon-meteo {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+
+}
+
+
+
+#ciel {
+    font-weight: bold;
+    font-size: xx-large
+}
+
+.metea-stati {
+    display: flex;
+    background-color: #FFFFFF;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px;
+    border-radius: 8px;
+}
+
+#sun-icon {
+    height: 50px;
+    width: 50px;
+    background-color: bisque;
+}
+
+#meteo-wind {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#categories {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    margin: 16px;
+}
+
+#categories input,
+select {
+    width: 100%;
+    height: 40px;
+    border-radius: 8px;
+    /* border: #000; */
+    border-color: #194D3A;
+}
+
+.bg-img-bg {
+    background: none;
+    width: 100%;
+    height: 180px;
+    /* margin: 16px; */
+
+}
+
+.img-affi {
+    /* background-image: url("https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=600&q=80"); */
+    /* aspect-ratio: 16 / 9; */
+    width: 100%;
+    background-size: cover;
+    background-repeat: no-repeat;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+    padding: 0px;
+    height: 180px;
+
+}
+
+.article-plats {
+    display: flex;
+    flex-direction: column;
+    /* gap: 60px; */
+    margin: 16px;
+    box-shadow: 2px 21px 45px 0px rgba(0, 0, 0, 0.20);
+    /* border: #000 solid 1px; */
+    border-radius: 8px;
+}
+
+.plant-title {
+    display: flex;
+    justify-content: space-between;
+    padding: 24px 8px 8px 8px;
+    /* border-bottom: #000 0.5px solid; */
+}
+
+#search {
+    padding-left: 16px;
+}
+
+.plat-btn {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+
+
+}
+.ciritique{
+   margin-right: 8px;
+    background-color: #dc3545;
+    border-radius: 8px;
+   font-weight: bold; 
+    width: 40%;
+    color: #E3E9E3;
+    font-size: smaller;
+    text-align: center;
+}
+.plants-critique{
+    width: 100%;
+    display:flex;
+    flex-direction: row;
+ gap: 20px;
+}
+.btn-edit {
+    background: #d7f3d9;
+    border: none;
+    border-radius: 8px;
+}
+
+.btn-delete {
+    background: #ffe4da;
+    border: none;
+    border-radius: 8px;
+}
+
+.plant-bg {
+  
+    position:relative;
+}
+
+.last-plant {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding-left: 8px;
+    margin-bottom: 8px;
+}
+
+.plates-cards {
+    display: grid;
+    /* flex-direction: column; */
+    gap: 6px;
+}
+
+#btn-ajout {
+    background-color: #CF6423;
+    border: none;
+    border-radius: 8px;
+    height: 40px;
+    margin-right: 16px;
+    color: #FFFFFF;
+}
+
+#cate-place {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.img-title {
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    background-color: #E3E9E3;
+    border-radius: 8px;
+    width: 30%;
+    color: #194D3A;
+    font-size: smaller;
+    text-align: center;
+}
+
+#formilaire {
+    background-color: #E6EEE8;
+    position: fixed;
+    height: 95%;
+    top: 60px;
+    /* display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center; */
+    border-radius: 8px;
+    padding: 0px 16px 0px 16px;
+    gap: 8px;
+}
+
+#formilaire input,
+select {
+    width: 100%;
+    height: 40px;
+    border-radius: 8px;
+    /* border: #000; */
+    background-color: #F7F8F3;
+     border: none;
+    box-shadow: 5px 5px 15px 0px rgba(0, 0, 0, 0.20);
+   
+}
+
+.form-item {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.form-num {
+    display: flex;
+    flex-direction: column;
+}
+#form-btns{
+    margin-top: 16px;
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+}
+#btn-ajouMod {
+     height: 30px;
+    width: auto;
+    background-color: #194D3A;
+    color: #FFFFFF;
+     border-radius: 8px;
+     padding: 0px 8px 0px 8px;
+    border: none;
+    box-shadow: 5px 5px 15px 0px rgba(0, 0, 0, 0.20);
+    cursor: pointer;
+}
+
+#btn-annuler {
+    height: 30px;
+    width: 60px;
+    background-color: #F7F8F3;
+    border-radius: 8px;
+    border: none;
+    box-shadow: 5px 5px 15px 0px rgba(0, 0, 0, 0.20);
+    cursor: pointer;
+}
+#formulaire-btn{
+    position: fixed;
+    top: 60px;
+    height: 100%;
+    width: 100%;
+    background-color: #000000;
+    opacity: 50%;
+    
+}
+.hidden-form{
+    display: none;
+}
+.error-message{
+    color: red;
+}
+.Plants {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.Plants.hidden {
+    display: none;
+}
+
+.Plants-content {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    width: 350px;
+    text-align: center;
+}
+
+.Plants-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+/* button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+} */
+
+#confirmDelete {
+    background: #dc3545;
+    color: white;
+}
+
+#cancelDelete {
+    background: #ddd;
+}
+#empty-state {
+    background-color: #FFFFFF;
+    border: 1px solid #D5E4D8;
+    border-radius: 12px;
+    padding: 40px 20px;
+    margin: 20px 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+
+    text-align: center;
+}
+
+.empty-icon {
+    background-color: #E2F2E5;
+    color: #194D3A;
+    padding: 18px;
+    border-radius: 12px;
+    font-size: 28px;
+}
+
+#empty-state h2 {
+    color: #194D3A;
+    font-size: 22px;
+    margin: 0;
+}
+
+#empty-state p {
+    color: #64746A;
+    font-size: 15px;
+    margin: 0;
+    line-height: 1.6;
+}
+
+#btn-reset {
+    background-color: #194D3A;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 20px;
+    margin-top: 8px;
+    cursor: pointer;
+}
+
+#btn-reset:hover {
+    background-color: #27664D;
+}
+
+.hidden{
+    display: none !important;
+}
+
+@media(min-width: 640px) {
+    #statistic {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .metea-stati {
+
+        margin: 0px 16px 0px 16px;
+    }
+
+    #search-meteo {
+        gap: 16px;
+        flex-direction: row;
+        justify-content: flex-start;
+    }
+
+    #search-meteo input {
+        width: 85%;
+    }
+
+    #search-meteo button {
+        width: 20%;
+        height: 40px;
+    }
+
+    .plates-cards {
+        grid-template-columns: 1fr 1fr;
+        margin-left: 16px;
+        margin-right: 16px;
+    }
+    #formilaire{
+        left: 20%;
+    }
+   
+}
+
+@media(min-width: 1024px) {
+    #statistic {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .plates-cards {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    #meteo {
+        display: flex;
+        justify-content: space-between;
+    }
+
+    .metea-stati {
+        width: 35%;
+          justify-content: space-around;
+    }
+
+    #cate-place {
+        flex-direction: row;
+    }
+
+    #btn-ajout {
+        width: 20%;
+    }
+    #formilaire{
+        left: 30%;
+}
+}
+@media(min-width : 1440px) {
+    .plates-cards {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    #cate-place {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+    }
+
+    #meteo-bar-search {
+        width: 50%;
+    }
+    #formilaire{
+        left: 35%;
+        height: 85%;
+}
+}

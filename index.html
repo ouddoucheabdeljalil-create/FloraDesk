@@ -1,11 +1,227 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
     <title>FloraDesk</title>
 </head>
+
 <body>
-    
+    <header>
+        <a href=""><img id="logo" src="assest/floradesk-logo-transparent.png" alt="logo"></a>
+        <button id="btn-ajout">ajoute</button>
+    </header>
+    <main>
+
+        <section id="statistic">
+            <article class="cards">
+                <div id="leaf-icon">
+                    <img class="icons" src="assest/leaf.svg" alt="">
+                </div>
+                <div class="card-p">
+                    <p>Références</p>
+                    <p class="nomber-stati" id="refernce">12</p>
+                    <p>Espèces suivies</p>
+                </div>
+            </article>
+            <article class="cards">
+                <div id="package-icon">
+                    <img class="icons" src="assest/package.svg" alt="">
+                </div>
+                <div class="card-p">
+                    <p>Unités en stock</p>
+                    <p class="nomber-stati" id="unit-stock">12</p>
+                    <p>Toutes catégories confondues</p>
+                </div>
+            </article>
+            <article class="cards">
+                <div id="money-icon">
+                    <img class="icons" src="assest/maney.svg" alt="">
+                </div>
+                <div class="card-p">
+                    <p>Valeur de l'inventaire</p>
+                    <p>
+                        <span class="nomber-stati" id="Total">1000</span> DH
+                    </p>
+                    <p>Calculée au prix unitaire</p>
+                </div>
+            </article>
+        </section>
+        <section id="meteo">
+
+            <div id="meteo-bar-search">
+                <div id="meteo-head">
+                    <p>Météo de la pépinière</p>
+                    <h2>Conditions locales</h2>
+                    <p>La météo en direct, pour adapter l'arrosage.</p>
+                </div>
+
+                <div id="search-meteo"> <input type="search" id="search-city"> <button
+                        id="meteo-btn">Actualiser</button></div>
+                <p>Conditions stables : vérifiez l'humidité du sol avant d'arroser.</p>
+            </div>
+            <div class="metea-stati">
+                <div class="meteo-data">
+                    <div class="icon-meteo">
+                        <img src="assest/location.svg" alt="">
+                        <p id="city"></p>
+                    </div>
+                    <p id="ciel"><span id="degree"></span> °C</p>
+                    <p>Ciel dégagé</p>
+
+                </div>
+                <div id="meteo-wind">
+                    <div class="icon-meteo">
+                        <img src="assest/wind.svg" alt="">
+                        <p><span id="wind"></span>Km/h</p>
+                    </div>
+                    <div class="icon-meteo">
+                        <img src="assest/water-drop.svg" alt="">
+                        <p><span id="Humidity"></span>mm</p>
+                    </div>
+                </div>
+
+
+            </div>
+
+
+
+        </section>
+        <section id="categories">
+            <h2>Inventaire des plantes</h2>
+
+            <form action="" id="cate-place">
+                <input id="search" type="search" placeholder="Rechercher par nom ou nom scientifique…">
+                <select name="" id="categore">
+                    <option value="toutes">Toutes les catégories</option>
+                </select>
+                <select name="" id="filter">
+                    <option value="default">default</option>
+                    <option value="NomA">Nom · A à Z</option>
+                    <option value="NomZ">Nom · Z à A</option>
+                    <option value="prixCR">Prix · croissant</option>
+                    <option value="pricDC">Prix · décroissant</option>
+                    <option value="stock">Stock</option>
+
+                </select>
+            </form>
+
+
+        </section>
+
+
+        <section class="plates-cards">
+
+        </section>
+
+
+
+        <div id="formulaire-btn" class="hidden-form"></div>
+        <div id="formilaire" class="hidden-form">
+            <h2 id="form-title">Ajouter une plante</h2>
+            <p>Renseignez les informations de la plante et son stock actuel.</p>
+            <form action="" id="form-modAjo">
+                <div class="form-item">
+                    <div class="form-num">
+                        <label for="nom-plat">Nom de la plante</label>
+                        <input type="text" id="nom-plat" placeholder="      Ex : Lavand">
+                        <span id="messageNom" class="error-message"></span>
+                    </div>
+                    <div class="form-num">
+                        <label for="nom-scien">Nom scientifique</label>
+                        <input type="text" id="nom-scien" placeholder="      Ex : Lavandula dentata">
+                    </div>
+                </div>
+                <div class="form-item">
+                    <div>
+                        <label for="categore-add">Catégorie</label>
+                        <select name="" id="categore-add">
+                            <option value="Plante d'intérieur">Plante d'intérieur</option>
+                            <option value="Aromatique">Aromatique</option>
+                            <option value="Arbre fruitier">Arbre fruitier</option>
+                            <option value="Succulente">Succulente</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="Exposition">Exposition</label>
+                        <select name="" id="Exposition">
+                            <option value="Plein soleil">Plein soleil</option>
+                            <option value="Mi-ombre">Mi-ombre</option>
+                            <option value="Ombre">Ombre</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-item">
+                    <div class="form-num">
+                        <label for="quantite">Quantité en stock</label>
+                        <input type="number" id="quantite">
+                         <span id="messageQuantite" class="error-message"></span>
+                    </div>
+                    <div class="form-num">
+                        <label for="prix-add">Prix unitaire (DH)</label>
+                        <input type="number" id="prix-add">
+                        <span id="messagePrix" class="error-message"></span>
+                    </div>
+                </div>
+                <label for="image-adress">Adresse de l'image (facultatif)</label>
+                <input type="text" id="image-adress" placeholder="      https://.....">
+                  <span id="messageLink" class="error-message"></span>
+                <div id="form-btns">
+                    <button id="btn-annuler">Annuler</button>
+                    <button type="submit" id="btn-ajouMod"></button>
+                </div>
+
+            </form>
+
+        </div>
+
+        <div id="deleteModal" class="Plants hidden">
+            <div class="Plants-content">
+
+                <div class="delete-icon">🗑️</div>
+
+                <h2>Confirmer la suppression</h2>
+
+                <p>
+                    Êtes-vous sûr de vouloir supprimer cette plante ?
+                    Cette action est irréversible.
+                </p>
+
+                <div class="Plants-buttons">
+                    <button id="cancelDelete" type="button" data-action="annuler">
+                        Annuler
+                    </button>
+
+                    <button id="confirmDelete" type="button" data-action="confirm">
+                        Supprimer
+                    </button>
+                </div>
+
+            </div>
+        </div>
+        <div id="empty-state" class="hidden">
+           
+
+            <h2>Aucune plante trouvée</h2>
+
+            <p>
+                Essayez un autre nom ou retirez un filtre
+                pour retrouver vos plantes.
+            </p>
+
+            <button id="btn-reset">
+                Effacer les filtres
+            </button>
+        </div>
+
+    </main>
 </body>
+<script type="module" src="./js/main.js"></script>
+
 </html>
