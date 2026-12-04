@@ -13,6 +13,7 @@ const formBtnAnnuler = document.getElementById('btn-annuler')
 const messageNom = document.getElementById('messageNom')
 const messagePrix = document.getElementById('messagePrix')
 const inputNom = document.getElementById('nom-plat')
+const formAjoute = document.getElementById('form-modAjo')
 const inputPrix = document.getElementById('prix-add')
 const nomScien = document.getElementById('nom-scien')
 const categoreAdd = document.getElementById('categore-add')
@@ -160,6 +161,7 @@ export function searchPlants(data) {
 }
 export function AfficherFormulaireAjoute() {
     btnAjoute.addEventListener('click', () => {
+        formAjoute.reset()
         checkId = null
         formTitle.textContent = 'Ajouter une plante'
 
@@ -180,7 +182,7 @@ export function AfficherFormulaireAjoute() {
 }
 export function ajouteNewPlants() {
     const data = getDataFromLocaStorage()
-
+    
     data.plants.push({
         id: Date.now(),
         name: inputNom.value,
@@ -235,14 +237,14 @@ export function afficherNewPlants(data) {
 
             }
 
-        }, data
+        }
 
         )
 
 
     })
 }
-export function regex(func, data) {
+export function regex(func) {
     const regexNom = /^[a-zA-Z ]{2,50}$/
     const regexPrix = /^[0-9]+$/
 
