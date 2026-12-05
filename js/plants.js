@@ -110,8 +110,8 @@ export function filterByCategory(data) {
         }
     })
     let catego = getCategory()
-    
-    if (catego === 'toutes') {
+    if(catego !== null){
+         if (catego === 'toutes') {
         afficherPlants(data);
     } else {
         category.value = catego
@@ -119,6 +119,8 @@ export function filterByCategory(data) {
 
         afficherPlants(filtered);
     }
+    }
+   
 
 
 }
@@ -144,26 +146,33 @@ export function filterMulti(data) {
 
         switch (e.target.value) {
             case "NomA":
-                PlatsCards.innerHTML = ''
+               
+                e.target.value = 'NomA'
                 afficherPlants(sortAtoZ(data))
                 break;
             case "NomZ":
+               
                 PlatsCards.innerHTML = ''
+                 
                 afficherPlants(sortZtoA(data))
                 break;
             case "prixCR":
+               
                 PlatsCards.innerHTML = ''
                 afficherPlants(sortCroissant(data))
                 break;
             case "pricDC":
+              
                 PlatsCards.innerHTML = ''
                 afficherPlants(sortDecroissant(data))
                 break;
             case "stock":
+              
                 PlatsCards.innerHTML = ''
                 afficherPlants(sortQuantity(data))
                 break;
             default:
+
                 PlatsCards.innerHTML = ''
                 afficherPlants(data)
 
