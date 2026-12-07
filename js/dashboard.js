@@ -7,13 +7,13 @@ export function calculReference(data){
 }
 export function calculUnitStock(data){
     unitStock.textContent = data.reduce((acc , plant) => {
-        return acc + plant.quantity
+        return acc + Number(plant.quantity)
 
     },0)
+    
 }
 export function calculTotalMoney(data){
     TotalMoney.textContent = data.reduce((acc , plant) => {
-        return acc + (plant.price * plant.quantity
-)
+        return acc + (Number(plant.price) * Number(plant.quantity))
     },0)
 }
