@@ -13,10 +13,11 @@ let data = getDataFromLocaStorage().plants
 console.log(data)
 
 AjouteCategory(data)
-filterByCategory(data)
+
 filterMulti(data)
 searchPlants(data)
-// afficherPlants(data)
+filterByCategory(data)
+afficherPlants(data)
 AfficherFormulaireAjoute()
 afficherNewPlants(data)
 SuprimerModifier(data)

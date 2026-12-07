@@ -111,19 +111,15 @@ export function filterByCategory(data) {
         }
     })
     let catego = getCategory()
-  
+   
         if (catego === 'toutes') {
             afficherPlants(data);
         } else {
             category.value = catego
             let filtered = data.filter(element => element.category === catego);
-              console.log('ca' , filtered)
+            
             afficherPlants(filtered);
         }
-    
-
-
-
 }
 function sortAtoZ(data) {
     return data.sort((a, b) => a.name.localeCompare(b.name))
@@ -181,6 +177,7 @@ export function filterMulti(data) {
         setTrie(e.target.value)
     })
     let sorted = getTrie()
+    filter.value = sorted
     switch (sorted) {
         case "NomA":
             PlatsCards.innerHTML = ''

@@ -19,6 +19,7 @@ export function afficherMeteo() {
             document.getElementById('degree').textContent = getLatitudeMeteo().current.temperature_2m
             document.getElementById('wind').textContent = getLatitudeMeteo().current.wind_speed_10m
             document.getElementById('Humidity').textContent = getLatitudeMeteo().current.precipitation
+            
         }
         
         finally {
@@ -35,13 +36,10 @@ export function keepAfficherMeteoAfterRefresh() {
     let cityMeteo = getCityMeteo()
     let dataMeteo = getLatitudeMeteo()
     if (cityMeteo && dataMeteo) {
-
+        searchMeteo.value = cityMeteo.results[0].name   
         document.getElementById('city').textContent = cityMeteo.results[0].name
         document.getElementById('degree').textContent = dataMeteo.current.temperature_2m
         document.getElementById('wind').textContent = dataMeteo.current.wind_speed_10m
         document.getElementById('Humidity').textContent = dataMeteo.current.precipitation
     }
-
-
-
 }
