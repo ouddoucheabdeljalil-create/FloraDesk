@@ -25,6 +25,7 @@ const imageAdress = document.getElementById('image-adress')
 const formDelete = document.getElementById('deleteModal')
 let checkId = null;
 
+let test = []
 // const data = getDataFromLocaStorage()
 export function afficherPlants(data) {
 
@@ -110,17 +111,15 @@ export function filterByCategory(data) {
         }
     })
     let catego = getCategory()
-    
-    if (catego === 'toutes') {
-        afficherPlants(data);
-    } else {
-        category.value = catego
-        let filtered = data.filter(element => element.category === catego);
-
-        afficherPlants(filtered);
-    }
-
-
+   
+        if (catego === 'toutes') {
+            afficherPlants(data);
+        } else {
+            category.value = catego
+            let filtered = data.filter(element => element.category === catego);
+            
+            afficherPlants(filtered);
+        }
 }
 function sortAtoZ(data) {
     return data.sort((a, b) => a.name.localeCompare(b.name))
@@ -144,26 +143,33 @@ export function filterMulti(data) {
 
         switch (e.target.value) {
             case "NomA":
-                PlatsCards.innerHTML = ''
+
+                e.target.value = 'NomA'
                 afficherPlants(sortAtoZ(data))
                 break;
             case "NomZ":
+
                 PlatsCards.innerHTML = ''
+
                 afficherPlants(sortZtoA(data))
                 break;
             case "prixCR":
+
                 PlatsCards.innerHTML = ''
                 afficherPlants(sortCroissant(data))
                 break;
             case "pricDC":
+
                 PlatsCards.innerHTML = ''
                 afficherPlants(sortDecroissant(data))
                 break;
             case "stock":
+
                 PlatsCards.innerHTML = ''
                 afficherPlants(sortQuantity(data))
                 break;
             default:
+
                 PlatsCards.innerHTML = ''
                 afficherPlants(data)
 
@@ -171,6 +177,7 @@ export function filterMulti(data) {
         setTrie(e.target.value)
     })
     let sorted = getTrie()
+    filter.value = sorted
     switch (sorted) {
         case "NomA":
             PlatsCards.innerHTML = ''
@@ -306,12 +313,12 @@ export function afficherNewPlants(data) {
         })
     })
 }
-export function regex(func) {
+export function regex(func){
     const regexNom = /^[a-zA-Z ]{2,50}$/
-    const regexPrix = /^[0-9]+$/
+    const regexPrix = /^\d+(\.\d{1,2})?$/
     const regexQantite = /^\d+$/
     const regexLink = /^https?:\/\/.+\..+$/
-    
+
 
     let nom = false
     let prix = false
@@ -333,21 +340,21 @@ export function regex(func) {
         messagePrix.textContent = ''
         prix = true
     }
-    if(!regexQantite.test(document.getElementById('quantite').value)){
+    if (!regexQantite.test(document.getElementById('quantite').value)) {
         document.getElementById('messageQuantite').textContent = "La quantité doit être un nombre entier positif ou nul."
     }
-    else{
+    else {
         document.getElementById('messageQuantite').textContent = ''
-        quantite =true
+        quantite = true
     }
-    if(!regexLink.test(document.getElementById('image-adress').value)){
+    if (!regexLink.test(document.getElementById('image-adress').value)) {
         document.getElementById('messageLink').textContent = "Saisissez une adresse d'image valide."
     }
-    else{
-         document.getElementById('messageLink').textContent = ''
-         link = true
+    else {
+        document.getElementById('messageLink').textContent = ''
+        link = true
     }
-    if (nom === true && prix === true && quantite ===true) {
+    if (nom === true && prix === true && quantite === true) {
         func()
         formulaire.classList.add('hidden-form')
         formulaireBg.classList.add('hidden-form')

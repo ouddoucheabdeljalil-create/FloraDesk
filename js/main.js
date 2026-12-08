@@ -3,16 +3,19 @@ import { getDataFromLocaStorage } from "./storage.js";
 import { afficherPlants ,  AjouteCategory ,filterByCategory,filterMulti , searchPlants,AfficherFormulaireAjoute,afficherNewPlants,SuprimerModifier } from "./plants.js";
 import { calculReference ,calculUnitStock ,calculTotalMoney} from "./dashboard.js";
 import { afficherMeteo  , keepAfficherMeteoAfterRefresh} from "./weather.js";
-fetchData()
-// meteoApi()
-meteoCity()
+
+async function render(){
+   await fetchData()
+
+
 let data = getDataFromLocaStorage().plants
 console.log(data)
 
 AjouteCategory(data)
-filterByCategory(data)
+
 filterMulti(data)
 searchPlants(data)
+filterByCategory(data)
 afficherPlants(data)
 AfficherFormulaireAjoute()
 afficherNewPlants(data)
@@ -22,3 +25,7 @@ calculUnitStock(data)
 calculTotalMoney(data)
 afficherMeteo()
 keepAfficherMeteoAfterRefresh()
+}
+render();
+
+
