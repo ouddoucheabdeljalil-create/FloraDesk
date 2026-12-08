@@ -4,10 +4,9 @@ import { afficherPlants ,  AjouteCategory ,filterByCategory,filterMulti , search
 import { calculReference ,calculUnitStock ,calculTotalMoney} from "./dashboard.js";
 import { afficherMeteo  , keepAfficherMeteoAfterRefresh} from "./weather.js";
 
-async function x (){
+async function render(){
    await fetchData()
-// meteoApi()
-// await meteoCity()
+
 
 let data = getDataFromLocaStorage().plants
 console.log(data)
@@ -27,6 +26,6 @@ calculTotalMoney(data)
 afficherMeteo()
 keepAfficherMeteoAfterRefresh()
 }
-x();
+render();
 
 

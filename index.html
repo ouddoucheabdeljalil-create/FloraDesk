@@ -62,13 +62,23 @@
                     <p>La météo en direct, pour adapter l'arrosage.</p>
                 </div>
 
-                <div id="search-meteo"> <input type="search" id="search-city"> <span id="charg" class="loader hidden"></span> <button
-                        id="meteo-btn">Actualiser</button>
-                    </div>
+                <div id="search-meteo"> <input type="search" list="searchCity" id="search-city">
+                    <datalist id="searchCity">
+                        <option value="Rabat">
+                        <option value="Youssoufia">
+                        <option value="Nador">
+                        <option value="Safi">
+                        <option value="Casablanca">
+                        <option value="Agadir">
+                        <option value="Marrakech">
+                        <option value="Meknès">
+                    </datalist>
+                    <span id="charg" class="loader hidden"></span> <button id="meteo-btn">Actualiser</button>
+                </div>
                 <p>Conditions stables : vérifiez l'humidité du sol avant d'arroser.</p>
             </div>
             <div class="metea-stati">
-                
+
                 <div class="meteo-data">
                     <div class="icon-meteo">
                         <img src="assest/location.svg" alt="">
